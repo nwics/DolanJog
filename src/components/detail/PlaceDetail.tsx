@@ -138,6 +138,11 @@ export function PlaceDetail({ rec, onClose }: { rec: Recommendation; onClose: ()
               Tempat ini berasal dari OpenStreetMap, peta yang disusun sukarelawan. Pastikan jam buka dan biaya masuk sebelum berangkat.
             </p>
           )}
+          {place.origin === "media" && (
+            <p className="mt-2 max-w-[65ch] text-sm text-ink-muted">
+              Tempat ini berasal dari daftar rekomendasi media, dengan letak dari OpenStreetMap. Pastikan jam buka dan harganya sebelum berangkat.
+            </p>
+          )}
           {place.highlights.length > 0 && (
             <ul className="mt-4 max-w-[65ch] list-disc space-y-1.5 pl-5 leading-relaxed marker:text-terra">
               {place.highlights.map((h) => (

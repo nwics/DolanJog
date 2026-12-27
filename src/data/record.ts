@@ -26,6 +26,8 @@ export interface PlaceRecord {
   sorotan?: string[];
   sumber?: { judul: string; url: string };
   foto?: string[];
+  /** Judul artikel di id.wikipedia.org, dipakai untuk Top 10 */
+  wikipedia?: string;
   rating?: number;
   jumlahUlasan?: number;
 }

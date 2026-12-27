@@ -17,6 +17,8 @@ type PinMode = "price" | "rating";
 
 interface MapPanelProps {
   recs: Recommendation[];
+  /** Nomor peringkat tiap rekomendasi, sejajar dengan `recs`; pin tidak diklaster */
+  ranks?: number[] | null;
   /** Bila terisi, peta menampilkan rute hari ini, bukan hasil pencarian. */
   route: Place[] | null;
   hoveredId: number | null;
@@ -27,7 +29,7 @@ interface MapPanelProps {
   sheet: Snap | null;
 }
 
-export function MapPanel({ recs, route, hoveredId, selected, onSelect, onHover, sheet }: MapPanelProps) {
+export function MapPanel({ recs, ranks = null, route, hoveredId, selected, onSelect, onHover, sheet }: MapPanelProps) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<L.Map>();
   const clusterRef = useRef<L.MarkerClusterGroup>();
@@ -65,11 +67,11 @@ export function MapPanel({ recs, route, hoveredId, selected, onSelect, onHover, 
     cluster.clearLayers();
     markers.current.clear();
     if (route) return;
-    recs.forEach(({ place }) => {
-      const label = mode === "price" ? formatPrice(place) : `★ ${formatRating(place.rating)}`;
-      const marker = L.marker(place, { icon: pinIcon(label, "pin"), riseOnHover: true });
+    recs.forEach(({ place }, i) => {
+      const label = ranks ? `${ranks[i]}` : mode === "price" ? formatPrice(place) : `★ ${formatRating(place.rating)}`;
+      const marker = L.marker(place, { icon: pinIcon(label, ranks ? "pin pin-stop" : "pin"), riseOnHover: true });
       marker.on("add", () =>
-        marker.getElement()?.setAttribute("aria-label", `${place.name}, ${label}`)
+        marker.getElement()?.setAttribute("aria-label", ranks ? `Peringkat ${label}, ${place.name}` : `${place.name}, ${label}`)
       );
       marker.on("click", () => onSelect(place.id));
       marker.on("mouseover", () => onHover(place.id));
@@ -77,14 +79,15 @@ export function MapPanel({ recs, route, hoveredId, selected, onSelect, onHover, 
       markers.current.set(place.id, marker);
     });
     const all = Array.from(markers.current.values());
-    const top = L.layerGroup(all.slice(0, TOP_PINS)).addTo(mapRef.current!);
+    const loose = ranks ? all.length : TOP_PINS;
+    const top = L.layerGroup(all.slice(0, loose)).addTo(mapRef.current!);
     top.eachLayer((m) => (m as L.Marker).setZIndexOffset(TOP_Z));
-    cluster.addLayers(all.slice(TOP_PINS));
+    cluster.addLayers(all.slice(loose));
     setClusterTick((t) => t + 1);
     return () => {
       top.remove();
     };
-  }, [recs, route, mode, onSelect, onHover]);
+  }, [recs, ranks, route, mode, onSelect, onHover]);
 
   // Bingkai peta mengikuti isi daftar, bukan mode label atau urutannya.
   const frameKey = (route ?? recs.map((r) => r.place)).map((p) => p.id).sort().join();
@@ -145,7 +148,7 @@ export function MapPanel({ recs, route, hoveredId, selected, onSelect, onHover, 
   return (
     <section aria-label="Peta destinasi" className="relative isolate h-full overflow-hidden">
       <div ref={container} className="absolute inset-0 z-0" />
-      {!route && (
+      {!route && !ranks && (
         <div className="absolute left-3 top-3 z-10 flex rounded-full border border-line bg-paper p-1 shadow-card" role="group" aria-label="Label pin">
           {(["price", "rating"] as const).map((m) => (
             <button

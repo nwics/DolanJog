@@ -15,6 +15,7 @@ Tanpa konfigurasi apa pun, skor dihitung di browser. Variabel berikut opsional (
 | --- | --- |
 | `REACT_APP_API_URL` | Alamat backend Flask (`functions/app.py`). Bila diisi, hasil cosine similarity ikut menentukan skor. Bila server gagal, aplikasi kembali ke skor lokal. |
 | `REACT_APP_PLACES_URL` | Alamat API yang mengembalikan data tempat, pengganti `public/data/places.json`. |
+| `REACT_APP_TRENDING_URL` | Alamat pengganti `public/data/trending.json`. |
 | `REACT_APP_OSM` | Isi `off` untuk mematikan tempat tambahan dari OpenStreetMap. |
 | `REACT_APP_TILE_URL` | URL tile peta. Bawaannya server umum OpenStreetMap, yang hanya cocok untuk trafik kecil. |
 | `REACT_APP_TILE_ATTRIBUTION` | Atribusi untuk tile di atas. |
@@ -31,6 +32,14 @@ Data dimuat saat aplikasi dibuka, dari dua sumber:
 
    Isian opsional ada di `src/data/record.ts`. Harga, jam, atau rating yang kosong tampil sebagai belum diketahui.
 2. OpenStreetMap, lewat Overpass API, dengan foto dari Wikimedia Commons. Hasilnya disimpan di browser selama 7 hari. Tempat yang sudah ada di dataset utama tidak ditampilkan dua kali. Untuk memperluas wilayah, tambahkan entri di `REGIONS` pada `src/services/openStreetMap.ts`.
+
+## Top 10, Lagi hits, dan Event
+
+- **Top 10** (`src/services/popularity.ts`) mengurutkan tempat menurut kunjungan artikel Wikipedia berbahasa Indonesia selama 7 hari terakhir. Ini ukuran minat, bukan jumlah pengunjung. Isi `wikipedia` dengan judul artikel di `places.json` supaya sebuah tempat ikut diperingkat. Disimpan 12 jam.
+- **Lagi hits** (`src/services/trending.ts`) membaca `public/data/trending.json`: kafe, tempat makan, dan spot foto yang masuk daftar rekomendasi media. Urutannya dari jumlah media yang memuatnya, dengan bobot artikel yang berkurang separuh tiap 60 hari; artikel di atas satu tahun tidak dihitung. Ini bukan jumlah unggahan Instagram atau TikTok, karena keduanya tidak membuka data itu.
+
+  Berkasnya **tidak memperbarui diri**. Jalankan `npm run update:trending` (misalnya seminggu sekali), periksa hasilnya, lalu deploy ulang. Kanal dan artikel yang dibaca diatur di awal `scripts/update-trending.mjs`.
+- **Event** (`src/services/events.ts`) dibaca dari situs resmi Visiting Jogja. Tanggal diambil dari judul, misalnya "(6-8 November 2026)"; post tanpa tanggal dilewati. Disimpan 3 jam.
 
 ## Struktur
 

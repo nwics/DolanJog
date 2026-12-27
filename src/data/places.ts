@@ -78,6 +78,7 @@ export function toPlace(record: PlaceRecord, origin: Place["origin"]): Place {
     description: record.deskripsi ?? "",
     highlights: record.sorotan ?? [],
     source: record.sumber ? { title: record.sumber.judul, url: record.sumber.url } : null,
+    wikipedia: record.wikipedia ?? null,
     rating: mock ? mockRating(record.id) : record.rating ?? null,
     reviewCount: mock ? mockReviewCount(record.id) : record.jumlahUlasan ?? null,
     reviews: mock ? mockReviews(kind) : [],
@@ -110,6 +111,12 @@ function nameKey(name: string) {
   return new Set(specific.length ? specific : all);
 }
 
+/** Dipakai bila letaknya tidak diketahui, jadi semua kata khasnya harus sama. */
+export function isSameName(a: string, b: string) {
+  const [x, y] = [nameKey(a), nameKey(b)];
+  return x.size === y.size && Array.from(x).every((w) => y.has(w));
+}
+
 /** Nama yang satu termuat dalam yang lain, dan letaknya berdekatan. */
 export function isSamePlace(a: Place, b: Place) {
   if (Math.abs(a.lat - b.lat) > 0.03 || Math.abs(a.lng - b.lng) > 0.03) return false;
@@ -122,7 +129,14 @@ export function mergePlaces(base: Place[], extra: Place[]) {
   const merged = [...base];
   const ids = new Set(base.map((p) => p.id));
   for (const place of extra) {
-    if (ids.has(place.id) || merged.some((p) => isSamePlace(p, place))) continue;
+    if (ids.has(place.id)) continue;
+    const twin = merged.findIndex((p) => isSamePlace(p, place));
+    if (twin >= 0) {
+      // Duplikat tidak ditampilkan, tetapi artikelnya berguna untuk Top 10.
+      if (!merged[twin].wikipedia && place.wikipedia)
+        merged[twin] = { ...merged[twin], wikipedia: place.wikipedia };
+      continue;
+    }
     ids.add(place.id);
     merged.push(place);
   }

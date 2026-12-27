@@ -1,4 +1,4 @@
-import { memo, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { CalendarCheck, Car, ChevronLeft, ChevronRight } from "lucide-react";
 import { KIND_LABEL } from "../../data/labels";
@@ -19,6 +19,16 @@ function PhotoCarousel({ place }: { place: Place }) {
   // Foto berikutnya baru dimuat setelah ada tanda minat, supaya grid tetap ringan.
   const [engaged, setEngaged] = useState(false);
   const current = Math.min(index, Math.max(0, photos.length - 1));
+
+  // Browser tetap mengunduh gambar yang sudah dilepas dari halaman. Batalkan,
+  // supaya foto besar tidak menahan gambar di tab lain dari server yang sama.
+  useEffect(() => {
+    const element = scroller.current;
+    return () =>
+      element?.querySelectorAll("img").forEach((img) => {
+        if (!img.complete) img.removeAttribute("src");
+      });
+  }, []);
 
   const go = (delta: number) => {
     const el = scroller.current;

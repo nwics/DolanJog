@@ -31,7 +31,8 @@ export interface Review {
 
 export interface Place {
   id: number;
-  origin: "dataset" | "osm";
+  /** `media`: dari daftar tempat hits */
+  origin: "dataset" | "osm" | "media";
   name: string;
   kind: PlaceKind;
   area: string;
@@ -51,6 +52,8 @@ export interface Place {
   description: string;
   highlights: string[];
   source: { title: string; url: string } | null;
+  /** Judul artikel di id.wikipedia.org */
+  wikipedia: string | null;
   rating: number | null;
   reviewCount: number | null;
   reviews: Review[];

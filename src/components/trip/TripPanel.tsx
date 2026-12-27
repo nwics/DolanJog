@@ -5,25 +5,11 @@ import {
 } from "lucide-react";
 import { usePlaces } from "../../context/PlacesContext";
 import { MAX_DAYS, useTrip } from "../../context/TripContext";
-import { usePhotos } from "../../hooks/usePhotos";
 import { formatKm, formatMinutes, formatPrice } from "../../lib/format";
 import { CITY_CENTER, driveMinutes, googleMapsRoute, optimizeRoute, roadKm, routeKm } from "../../lib/geo";
 import { dayDate, daySummary, itineraryText } from "../../lib/itinerary";
 import type { Place } from "../../types/place";
-import { NoPhoto } from "../ui/KindIcon";
-
-function Thumb({ place }: { place: Place }) {
-  const { photos, onError } = usePhotos(place);
-  return (
-    <div className="h-14 w-[72px] shrink-0 overflow-hidden rounded-xl bg-paper-sunk">
-      {photos[0] ? (
-        <img key={photos[0]} src={photos[0]} alt="" loading="lazy" referrerPolicy="no-referrer" onError={() => onError(photos[0])} className="h-full w-full object-cover" />
-      ) : (
-        <NoPhoto kind={place.kind} compact />
-      )}
-    </div>
-  );
-}
+import { PlaceThumb } from "../ui/PlaceThumb";
 
 interface TripPanelProps {
   startDate: string;
@@ -134,7 +120,7 @@ export function TripPanel({ startDate, activeDay, onActiveDay, onHover, onClose 
                           </p>
                           <div className="flex items-center gap-3">
                             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ocean text-sm font-bold tabular-nums text-white">{i + 1}</span>
-                            <Thumb place={place} />
+                            <PlaceThumb place={place} className="h-14 w-[72px]" />
                             <div className="min-w-0 flex-1">
                               <Link to={`/details/${place.id}`} className="line-clamp-2 font-semibold leading-snug hover:underline">{place.name}</Link>
                               <p className="text-sm tabular-nums text-ink-muted">±{formatMinutes(place.visitMinutes)}, {formatPrice(place)}</p>
@@ -214,7 +200,7 @@ export function TripPanel({ startDate, activeDay, onActiveDay, onHover, onClose 
         <ul className="mt-3 space-y-3">
           {unplanned.map((place) => (
             <li key={place.id} className="flex items-center gap-3">
-              <Thumb place={place} />
+              <PlaceThumb place={place} className="h-14 w-[72px]" />
               <div className="min-w-0 flex-1">
                 <Link to={`/details/${place.id}`} className="line-clamp-2 font-semibold leading-snug hover:underline">{place.name}</Link>
                 <p className="text-sm tabular-nums text-ink-muted">{place.area}, ±{formatKm(place.distanceKm)}</p>

@@ -2,20 +2,25 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { PlaceDetail } from "../components/detail/PlaceDetail";
 import { BottomSheet, type Snap } from "../components/explore/BottomSheet";
+import { EventList } from "../components/explore/EventList";
 import { FilterDialog } from "../components/explore/FilterDialog";
 import { MapPanel } from "../components/explore/MapPanel";
+import { PopularList } from "../components/explore/PopularList";
 import { CardSkeleton, PlaceCard } from "../components/explore/PlaceCard";
 import { RecommendationBanner } from "../components/explore/RecommendationBanner";
 import { TopBar } from "../components/explore/TopBar";
+import { matchesFilter, TrendingList, type TrendingFilter } from "../components/explore/TrendingList";
 import { VibeRail } from "../components/explore/VibeRail";
 import { PreferenceQuiz } from "../components/quiz/PreferenceQuiz";
 import { TripPanel } from "../components/trip/TripPanel";
 import { usePlaces } from "../context/PlacesContext";
 import { useTrip } from "../context/TripContext";
+import { useAsync } from "../hooks/useAsync";
 import { useIsDesktop } from "../hooks/useMediaQuery";
 import { useRecommendations } from "../hooks/useRecommendations";
 import { useStoredState } from "../hooks/useStoredState";
 import { countFilters, EMPTY_FILTERS, selectRecommendations } from "../lib/filters";
+import { fetchPopular } from "../services/popularity";
 import { scorePlace } from "../lib/scoring";
 import type { Filters, Place, Preferences, Recommendation, SortKey, Vibe } from "../types/place";
 
@@ -34,7 +39,16 @@ const isPrefs = (v: unknown) => {
   return !!p && typeof p.days === "number" && Array.isArray(p.vibes) && typeof p.note === "string" && typeof p.startTime === "string" && typeof p.startDate === "string";
 };
 
+type Tab = "forYou" | "popular" | "trending" | "events";
+const TAB_LABEL: Record<Tab, string> = {
+  forYou: "Untukmu",
+  popular: "Top 10",
+  trending: "Lagi hits",
+  events: "Event",
+};
+
 const PAGE_SIZE = 24;
+const HITS_PAGE = 10;
 const NO_RECS: Recommendation[] = [];
 const SORT_LABEL: Record<SortKey, string> = {
   match: "Paling cocok",
@@ -49,9 +63,10 @@ export default function ExplorePage() {
   const [params, setParams] = useSearchParams();
   const isDesktop = useIsDesktop();
   const { days, ensureDays } = useTrip();
-  const { getPlace, status, extraStatus, retry } = usePlaces();
+  const { places, getPlace, status, extraStatus, trending, trendingStatus, retry } = usePlaces();
 
   const [prefs, setPrefs] = useStoredState("dolanjo:prefs", DEFAULT_PREFS, isPrefs);
+  const [tab, setTab] = useState<Tab>("forYou");
   const [query, setQuery] = useState("");
   const [vibes, setVibes] = useState<Vibe[]>([]);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
@@ -72,6 +87,39 @@ export default function ExplorePage() {
     () => selectRecommendations(items, { query, vibes, filters, sort }),
     [items, query, vibes, filters, sort]
   );
+  // Baru dihitung saat tabnya dibuka, setelah semua sumber tempat selesai dimuat.
+  const placesSettled = status !== "loading" && extraStatus !== "loading" && places.length > 0;
+  const loadPopular = useMemo(
+    () => (tab === "popular" && placesSettled ? () => fetchPopular(places) : null),
+    [tab, placesSettled, places]
+  );
+  const popular = useAsync(loadPopular);
+  const popularRecs = useMemo(
+    () =>
+      (popular.data?.items ?? []).map(
+        ({ place }) => items.find((r) => r.place.id === place.id) ?? scorePlace(place, prefs)
+      ),
+    [popular.data, items, prefs]
+  );
+
+  const [hitsFilter, setHitsFilter] = useState<TrendingFilter>("all");
+  const [hitsVisible, setHitsVisible] = useState(HITS_PAGE);
+  // Tunggu dataset, supaya nama yang sudah dikenal langsung mengarah ke tempatnya.
+  const hits = useMemo(
+    () => (trending && status !== "loading" ? trending.items.filter((i) => matchesFilter(i, hitsFilter)) : null),
+    [trending, status, hitsFilter]
+  );
+  const ranked = useMemo(() => {
+    if (tripOpen) return null;
+    if (tab === "popular") return { recs: popularRecs, ranks: popularRecs.map((_, i) => i + 1) };
+    if (tab !== "trending") return null;
+    // Tempat tanpa letak dilewati di peta, tetapi nomornya tetap sama dengan daftar.
+    const located = (hits ?? []).slice(0, hitsVisible).flatMap(({ place }, i) =>
+      place ? [{ rec: items.find((r) => r.place.id === place.id) ?? scorePlace(place, prefs), rank: i + 1 }] : []
+    );
+    return { recs: located.map((l) => l.rec), ranks: located.map((l) => l.rank) };
+  }, [tripOpen, tab, popularRecs, hits, hitsVisible, items, prefs]);
+
   const countResults = (draft: Filters) =>
     selectRecommendations(items, { query, vibes, filters: draft, sort }).length;
 
@@ -103,8 +151,8 @@ export default function ExplorePage() {
   // Pin dipilih: pastikan kartunya sudah dirender, lalu gulir ke sana.
   const selectedIndex = results.findIndex((r) => r.place.id === selectedId);
   useEffect(() => {
-    if (selectedId === null || selectedIndex < 0) return;
-    if (selectedIndex >= visible) {
+    if (selectedId === null) return;
+    if (tab === "forYou" && selectedIndex >= visible) {
       setVisible(selectedIndex + 1);
       return;
     }
@@ -112,15 +160,24 @@ export default function ExplorePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedId, visible]);
 
+  const openTab = (next: Tab) => {
+    setTab(next);
+    setSelectedId(null);
+    setHoveredId(null);
+  };
   const search = (next: string) => {
     setQuery(next);
     setTripOpen(false);
+    setTab("forYou");
   };
   const updatePrefs = (patch: Partial<Preferences>) => {
     setPrefs((p) => ({ ...p, ...patch, customized: true }));
     if (patch.days) ensureDays(patch.days);
     // Budget dan mood mengubah daftar, jadi tampilkan daftarnya.
-    if ("budget" in patch || "vibes" in patch) setTripOpen(false);
+    if ("budget" in patch || "vibes" in patch) {
+      setTripOpen(false);
+      setTab("forYou");
+    }
   };
   const openQuiz = () => setParams({ quiz: "1" });
   const closeQuiz = () => setParams({}, { replace: true });
@@ -207,14 +264,70 @@ export default function ExplorePage() {
     </div>
   );
 
+  const tabs = (
+    <div role="group" aria-label="Jenis daftar" className="sticky top-0 z-20 flex gap-6 border-b border-line bg-paper px-4 lg:px-6">
+      {(Object.keys(TAB_LABEL) as Tab[]).map((key) => (
+        <button
+          key={key}
+          type="button"
+          aria-pressed={tab === key}
+          onClick={() => openTab(key)}
+          className="-mb-px h-12 border-b-2 border-transparent font-semibold text-ink-muted transition-colors hover:text-ink aria-pressed:border-ocean aria-pressed:text-ink"
+        >
+          {TAB_LABEL[key]}
+        </button>
+      ))}
+    </div>
+  );
+  const browse = (
+    <>
+      {tabs}
+      {tab === "forYou" ? (
+        list
+      ) : (
+        <div className="px-4 pb-10 pt-5 lg:px-6">
+          {tab === "popular" ? (
+            <PopularList
+              items={popular.data?.items ?? null}
+              savedAt={popular.data?.savedAt}
+              failed={popular.failed || (status === "error" && !places.length)}
+              activeId={hoveredId ?? selectedId}
+              onRetry={places.length ? popular.retry : retry}
+              onHover={setHoveredId}
+            />
+          ) : tab === "trending" ? (
+            <TrendingList
+              items={hits}
+              visible={hitsVisible}
+              updatedAt={trending?.updatedAt}
+              failed={trendingStatus === "error"}
+              filter={hitsFilter}
+              activeId={hoveredId ?? selectedId}
+              onFilter={(next) => {
+                setHitsFilter(next);
+                setHitsVisible(HITS_PAGE);
+                setSelectedId(null);
+              }}
+              onMore={() => setHitsVisible(hitsVisible + HITS_PAGE)}
+              onRetry={retry}
+              onHover={setHoveredId}
+            />
+          ) : (
+            <EventList startDate={prefs.startDate} days={prefs.days} />
+          )}
+        </div>
+      )}
+    </>
+  );
+
   const panel = tripOpen ? (
     <TripPanel startDate={prefs.startDate} activeDay={day} onActiveDay={setActiveDay} onHover={setHoveredId} onClose={toggleTrip} />
   ) : (
-    list
+    browse
   );
-  const panelKey = tripOpen ? "trip" : "list";
+  const panelKey = tripOpen ? "trip" : tab;
   const map = (
-    <MapPanel recs={loading ? NO_RECS : results} route={route} hoveredId={hoveredId} selected={selected} onSelect={selectFromMap} onHover={setHoveredId} sheet={isDesktop ? null : snap} />
+    <MapPanel recs={ranked ? ranked.recs : loading ? NO_RECS : results} ranks={ranked?.ranks} route={route} hoveredId={hoveredId} selected={selected} onSelect={selectFromMap} onHover={setHoveredId} sheet={isDesktop ? null : snap} />
   );
 
   return (
@@ -223,7 +336,10 @@ export default function ExplorePage() {
       {!tripOpen && (
         <VibeRail
           active={vibes}
-          onToggle={(v) => setVibes((all) => (all.includes(v) ? all.filter((x) => x !== v) : [...all, v]))}
+          onToggle={(v) => {
+            setTab("forYou");
+            setVibes((all) => (all.includes(v) ? all.filter((x) => x !== v) : [...all, v]));
+          }}
           filterCount={countFilters(filters)}
           onOpenFilters={() => setFiltersOpen(true)}
         />
@@ -236,14 +352,17 @@ export default function ExplorePage() {
       ) : (
         <main className="relative min-h-0 flex-1">
           {map}
-          <BottomSheet contentKey={panelKey} snap={snap} onSnap={setSnap} title={tripOpen ? `Hari ${day + 1}` : countLabel}>
+          <BottomSheet contentKey={panelKey} snap={snap} onSnap={setSnap} title={tripOpen ? `Hari ${day + 1}` : tab === "forYou" ? countLabel : TAB_LABEL[tab]}>
             {panel}
           </BottomSheet>
         </main>
       )}
 
       {filtersOpen && (
-        <FilterDialog filters={filters} countResults={countResults} onApply={setFilters} onClose={() => setFiltersOpen(false)} />
+        <FilterDialog filters={filters} countResults={countResults} onApply={(next) => {
+            setFilters(next);
+            setTab("forYou");
+          }} onClose={() => setFiltersOpen(false)} />
       )}
       {quizOpen && (
         <PreferenceQuiz

@@ -1,0 +1,2811 @@
+{
+ "updatedAt": "2026-12-27",
+ "places": [
+  {
+   "key": "warung watoe gadjah",
+   "name": "Warung Watoe Gadjah",
+   "type": "kuliner",
+   "photogenic": false,
+   "mentions": [
+    0
+   ]
+  },
+  {
+   "key": "warung klotok",
+   "name": "Warung Kopi Klotok",
+   "type": "kuliner",
+   "photogenic": false,
+   "mentions": [
+    0
+   ]
+  },
+  {
+   "key": "jiwajawi",
+   "name": "Jiwajawi Jogja",
+   "type": "kuliner",
+   "photogenic": false,
+   "lat": -7.840291,
+   "lng": 110.292289,
+   "mentions": [
+    0
+   ]
+  },
+  {
+   "key": "waroeng pohon omah sawah",
+   "name": "Waroeng Pohon Omah Sawah",
+   "type": "kuliner",
+   "photogenic": false,
+   "mentions": [
+    0
+   ]
+  },
+  {
+   "key": "lemah ledok garden",
+   "name": "Lemah Ledok Garden Resto",
+   "type": "kuliner",
+   "photogenic": false,
+   "mentions": [
+    0
+   ]
+  },
+  {
+   "key": "sendang ayu rumah makan pemancingan",
+   "name": "Sendang Ayu Rumah Makan dan Pemancingan",
+   "type": "kuliner",
+   "photogenic": false,
+   "mentions": [
+    0
+   ]
+  },
+  {
+   "key": "joglo pari sewu",
+   "name": "Joglo Pari Sewu",
+   "type": "kuliner",
+   "photogenic": false,
+   "lat": -7.7428,
+   "lng": 110.446465,
+   "mentions": [
+    0
+   ]
+  },
+  {
+   "key": "ibarbo",
+   "name": "Ibarbo Park",
+   "type": "wisata",
+   "photogenic": true,
+   "mentions": [
+    1,
+    15
+   ]
+  },
+  {
+   "key": "jalan malioboro",
+   "name": "Jalan Malioboro",
+   "type": "wisata",
+   "photogenic": false,
+   "lat": -7.793248,
+   "lng": 110.365775,
+   "mentions": [
+    2
+   ]
+  },
+  {
+   "key": "candi prambanan",
+   "name": "Candi Prambanan",
+   "type": "wisata",
+   "photogenic": false,
+   "lat": -7.752227,
+   "lng": 110.491533,
+   "mentions": [
+    2
+   ]
+  },
+  {
+   "key": "keraton ngayogyakarta hadiningrat",
+   "name": "Keraton Ngayogyakarta Hadiningrat",
+   "type": "wisata",
+   "photogenic": false,
+   "mentions": [
+    2
+   ]
+  },
+  {
+   "key": "heha sky view",
+   "name": "HeHa Sky View",
+   "type": "wisata",
+   "photogenic": true,
+   "address": "Jl. Dlingo–Patuk No. 2, Patuk, Kabupaten Gunungkidul",
+   "instagram": "hehaskyview",
+   "lat": -7.84913,
+   "lng": 110.478226,
+   "mentions": [
+    2,
+    9,
+    21
+   ]
+  },
+  {
+   "key": "obelix sea view",
+   "name": "Obelix Sea View",
+   "type": "wisata",
+   "photogenic": true,
+   "instagram": "obelixseaview",
+   "mentions": [
+    2
+   ]
+  },
+  {
+   "key": "parangtritis",
+   "name": "Pantai Parangtritis",
+   "type": "wisata",
+   "photogenic": false,
+   "lat": -8.027283,
+   "lng": 110.337008,
+   "mentions": [
+    2
+   ]
+  },
+  {
+   "key": "gembira loka zoo",
+   "name": "Gembira Loka Zoo",
+   "type": "wisata",
+   "photogenic": false,
+   "instagram": "gembiraloka.zoo",
+   "mentions": [
+    2
+   ]
+  },
+  {
+   "key": "unagi udang alam kreo",
+   "name": "Resto Unagi & Udang Alam Kreo",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jl. Raya Banjararum, Kliran, Sendangagung, Kec. Minggir, Kabupaten Sleman",
+   "mentions": [
+    3
+   ]
+  },
+  {
+   "key": "angkringan joss pak tomi",
+   "name": "Angkringan Kopi Joss Pak Tomi",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jl. Abu Bakar Ali No.7, Kotabaru, Kec. Gondokusuman, Kota Yogyakarta",
+   "mentions": [
+    3
+   ]
+  },
+  {
+   "key": "opak 29",
+   "name": "Kopi Opak #29",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Nasional III No.5, Karang Anom, Sitimulyo, Kec. Piyungan, Kabupaten Bantul",
+   "mentions": [
+    3
+   ]
+  },
+  {
+   "key": "ono kaline river",
+   "name": "Ono Kaline River Park",
+   "type": "wisata",
+   "photogenic": false,
+   "address": "Semaken, Banjararum, Kapanewon Kalibawang, Kabupaten Kulon Progo",
+   "mentions": [
+    3
+   ]
+  },
+  {
+   "key": "ledok sambi",
+   "name": "Ledok Sambi",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Sambi No.KM. 19,2, Area Sawah, Pakembinangun, Kec. Pakem, Kabupaten Sleman",
+   "instagram": "ledoksambiecopark",
+   "mentions": [
+    3
+   ]
+  },
+  {
+   "key": "ibaia",
+   "name": "IBAIA Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "address": "Jalan Noto Sukardjo, Ponason, Donoharjo, Kapanewon Ngaglik, Kabupaten Sleman",
+   "instagram": "ibaiacoffee",
+   "mentions": [
+    3
+   ]
+  },
+  {
+   "key": "segara inessya",
+   "name": "Segara by Inessya",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Rejosari, Kemadang, Kapanewon Tanjungsari, Kabupaten Gunung Kidul",
+   "instagram": "segara_inessya",
+   "mentions": [
+    4
+   ]
+  },
+  {
+   "key": "suwatu milandbay",
+   "name": "Suwatu By Milandbay",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Sumberwatu, Sambirejo, Kapanewon Prambanan, Kabupaten Sleman",
+   "instagram": "suwatu.by.milandbay",
+   "mentions": [
+    4
+   ]
+  },
+  {
+   "key": "heha ocean view",
+   "name": "Heha Ocean View",
+   "type": "wisata",
+   "photogenic": true,
+   "address": "Bolang, Girikarto, Kapanewon Panggang, Kabupaten Gunung Kidul",
+   "instagram": "hehaoceanview",
+   "lat": -8.104433,
+   "lng": 110.460484,
+   "mentions": [
+    4
+   ]
+  },
+  {
+   "key": "de slili",
+   "name": "Cafe de Slili",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jalan Pantai Krakal, Pule Gundes II, Sidoharjo, Kapanewon Tepus, Kabupaten Gunung Kidul",
+   "mentions": [
+    4
+   ]
+  },
+  {
+   "key": "kalluna",
+   "name": "Kalluna Jogja",
+   "type": "kafe",
+   "photogenic": true,
+   "address": "Jalan Sajiono Nomor 13, Kotabaru, Kapanewon Gondokusuman, Kota Yogyakarta",
+   "instagram": "kalluna_id",
+   "mentions": [
+    4,
+    21
+   ]
+  },
+  {
+   "key": "wiratea spices bar",
+   "name": "Wiratea Spices Bar",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Kampung Lawasan Heritage, Jl. Perumnas No. 31, Tempel, Caturtunggal, Depok, Sleman",
+   "mentions": [
+    5
+   ]
+  },
+  {
+   "key": "house of jayeng",
+   "name": "House of Jayeng",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Jayeng Prawiran Gg. Tawes No. 18B, Purwokinanti, Pakualaman, Kota Yogyakarta",
+   "mentions": [
+    5
+   ]
+  },
+  {
+   "key": "tepian house",
+   "name": "Tepian House",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Joho, Condongcatur, Depok, Sleman",
+   "mentions": [
+    5,
+    7
+   ]
+  },
+  {
+   "key": "hidden sixseven",
+   "name": "Hidden Sixseven",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Gito Gati, kawasan Palagan, Sleman",
+   "mentions": [
+    5
+   ]
+  },
+  {
+   "key": "back on 13",
+   "name": "Back On 13",
+   "type": "kafe",
+   "photogenic": true,
+   "address": "Pendopo Ndalem Notoyudan, GT 2/1303D, Pringgokusuman, Gedongtengen, Kota Yogyakarta",
+   "mentions": [
+    5
+   ]
+  },
+  {
+   "key": "eloprogo art house",
+   "name": "Eloprogo Art House",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Dusun 1, Wanurejo, Borobudur, Magelang",
+   "mentions": [
+    5
+   ]
+  },
+  {
+   "key": "lugaru baru",
+   "name": "Lugaru Baru",
+   "type": "kafe",
+   "photogenic": true,
+   "address": "Jl. Maskumambang No. 18, Ngabean Wetan, Sinduharjo, Ngaglik, Sleman",
+   "mentions": [
+    5
+   ]
+  },
+  {
+   "key": "calma north east",
+   "name": "Calma North East",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jalan Pringgondani, Gedongan Lor, Wedomartani, Kecamatan Ngemplak, Kabupaten Sleman",
+   "instagram": "calma.northeast",
+   "mentions": [
+    6
+   ]
+  },
+  {
+   "key": "kedai gimbo",
+   "name": "Kedai Kopi Gimbo",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jalan Tajem Baru, Tajem, Maguwoharjo, Kecamatan Depok, Kabupaten Sleman",
+   "instagram": "kedaikopigimbo",
+   "mentions": [
+    6
+   ]
+  },
+  {
+   "key": "around",
+   "name": "Around Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "address": "Jalan Cenderawasih Nomor 7, Mrican, Caturtunggal, Kecamatan Depok, Kabupaten Sleman",
+   "instagram": "around___coffee",
+   "mentions": [
+    6
+   ]
+  },
+  {
+   "key": "mitts",
+   "name": "Mitts Cafe",
+   "type": "kafe",
+   "photogenic": true,
+   "address": "Jalan Tirtodipuran Nomor 47, Mantrijeron, Kota Yogyakarta",
+   "instagram": "mitts.cafe",
+   "mentions": [
+    6
+   ]
+  },
+  {
+   "key": "oh brew",
+   "name": "Oh Brew Kotabaru",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jalan Sajiono Nomor 13, Kotabaru, Kecamatan Gondokusuman, Kota Yogyakarta",
+   "instagram": "ohbrew_",
+   "mentions": [
+    6
+   ]
+  },
+  {
+   "key": "jagongan roaster",
+   "name": "Jagongan Coffee Roaster",
+   "type": "kafe",
+   "photogenic": false,
+   "mentions": [
+    7
+   ]
+  },
+  {
+   "key": "bonbale",
+   "name": "Bonbale Yogyakarta",
+   "type": "kafe",
+   "photogenic": false,
+   "mentions": [
+    7
+   ]
+  },
+  {
+   "key": "suara dewandaru",
+   "name": "Suara Dewandaru",
+   "type": "kafe",
+   "photogenic": false,
+   "instagram": "suaradewandaru",
+   "mentions": [
+    7
+   ]
+  },
+  {
+   "key": "inmigunani",
+   "name": "Inmigunani",
+   "type": "kafe",
+   "photogenic": false,
+   "instagram": "in.migunani",
+   "mentions": [
+    7
+   ]
+  },
+  {
+   "key": "inspitea",
+   "name": "Inspitea",
+   "type": "kafe",
+   "photogenic": false,
+   "mentions": [
+    7
+   ]
+  },
+  {
+   "key": "1825 brew",
+   "name": "1825 Brew",
+   "type": "kafe",
+   "photogenic": false,
+   "instagram": "1825.brew",
+   "mentions": [
+    7
+   ]
+  },
+  {
+   "key": "museum sonobudoyo",
+   "name": "Museum Sonobudoyo",
+   "type": "wisata",
+   "photogenic": true,
+   "mentions": [
+    8
+   ]
+  },
+  {
+   "key": "museum benteng vredeburg",
+   "name": "Museum Benteng Vredeburg",
+   "type": "wisata",
+   "photogenic": true,
+   "address": "Jl. Margo Mulyo No. 6, Ngupasan, Kecamatan Gondomanan, Kota Yogyakarta",
+   "mentions": [
+    8,
+    9
+   ]
+  },
+  {
+   "key": "museum pusat tni au dirgantara mandala",
+   "name": "Museum Pusat TNI AU Dirgantara Mandala",
+   "type": "wisata",
+   "photogenic": true,
+   "lat": -7.789708,
+   "lng": 110.416231,
+   "mentions": [
+    8
+   ]
+  },
+  {
+   "key": "museum ullen sentalu",
+   "name": "Museum Ullen Sentalu",
+   "type": "wisata",
+   "photogenic": true,
+   "lat": -7.597648,
+   "lng": 110.423396,
+   "mentions": [
+    8
+   ]
+  },
+  {
+   "key": "museum affandi",
+   "name": "Museum Affandi",
+   "type": "wisata",
+   "photogenic": true,
+   "lat": -7.782754,
+   "lng": 110.396332,
+   "mentions": [
+    8
+   ]
+  },
+  {
+   "key": "museum kembali",
+   "name": "Museum Jogja Kembali",
+   "type": "wisata",
+   "photogenic": true,
+   "mentions": [
+    8
+   ]
+  },
+  {
+   "key": "national museum",
+   "name": "Jogja National Museum",
+   "type": "wisata",
+   "photogenic": true,
+   "lat": -7.800061,
+   "lng": 110.353239,
+   "mentions": [
+    8
+   ]
+  },
+  {
+   "key": "history of java museum",
+   "name": "History of Java Museum",
+   "type": "wisata",
+   "photogenic": true,
+   "mentions": [
+    8
+   ]
+  },
+  {
+   "key": "museum sandi",
+   "name": "Museum Sandi",
+   "type": "wisata",
+   "photogenic": true,
+   "lat": -7.78465,
+   "lng": 110.371092,
+   "mentions": [
+    8
+   ]
+  },
+  {
+   "key": "taman sari water castle",
+   "name": "Taman Sari Water Castle",
+   "type": "wisata",
+   "photogenic": true,
+   "address": "Jl. Taman Sari / Patehan, Kecamatan Kraton, Kota Yogyakarta",
+   "lat": -7.810032,
+   "lng": 110.359153,
+   "mentions": [
+    9
+   ]
+  },
+  {
+   "key": "hutan pinus mangunan",
+   "name": "Hutan Pinus Mangunan",
+   "type": "wisata",
+   "photogenic": true,
+   "address": "Kawasan Sukorame / Mangunan, Kecamatan Dlingo, Kabupaten Bantul",
+   "mentions": [
+    9
+   ]
+  },
+  {
+   "key": "pinus pengger",
+   "name": "Pinus Pengger",
+   "type": "wisata",
+   "photogenic": true,
+   "address": "Desa Terong, Kecamatan Dlingo, Kabupaten Bantul",
+   "mentions": [
+    9
+   ]
+  },
+  {
+   "key": "lost world castle",
+   "name": "The Lost World Castle",
+   "type": "wisata",
+   "photogenic": true,
+   "address": "Jl. Petung Merapi, Petung, Kepuharjo, Kecamatan Cangkringan, Kabupaten Sleman",
+   "instagram": "thelostworldcastle",
+   "lat": -7.603796,
+   "lng": 110.451254,
+   "mentions": [
+    9
+   ]
+  },
+  {
+   "key": "pecinan ketandan",
+   "name": "Pecinan Ketandan",
+   "type": "wisata",
+   "photogenic": true,
+   "address": "Kawasan Kampung Ketandan, Ngupasan, Kecamatan Gondomanan, Kota Yogyakarta",
+   "mentions": [
+    9
+   ]
+  },
+  {
+   "key": "sindu kusuma edupark",
+   "name": "Sindu Kusuma Edupark",
+   "type": "wisata",
+   "photogenic": true,
+   "address": "Jl. Jambon, Sinduadi, Kecamatan Mlati, Kabupaten Sleman",
+   "lat": -7.765889,
+   "lng": 110.355775,
+   "mentions": [
+    9
+   ]
+  },
+  {
+   "key": "candi ratu boko",
+   "name": "Candi Ratu Boko",
+   "type": "wisata",
+   "photogenic": true,
+   "address": "Jl. Raya Piyungan–Prambanan No. KM 2, Bokoharjo, Kecamatan Prambanan, Kabupaten Sleman",
+   "mentions": [
+    9
+   ]
+  },
+  {
+   "key": "lotus mio",
+   "name": "Lotus Mio",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Mejing, Kalirandu, Bangunjiwo, Bantul",
+   "lat": -7.818349,
+   "lng": 110.36336,
+   "mentions": [
+    10
+   ]
+  },
+  {
+   "key": "rajaklana",
+   "name": "Rajaklana",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jalan Lembah Wisata Sembung, Balecatur, Gamping, Sleman",
+   "lat": -7.82986,
+   "lng": 110.287741,
+   "mentions": [
+    10
+   ]
+  },
+  {
+   "key": "de tropen",
+   "name": "De Tropen",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jalan Amerta Raya nomor 89B Jongkang, Sariharjo, Sleman",
+   "instagram": "detropenjogjakitchen",
+   "mentions": [
+    10
+   ]
+  },
+  {
+   "key": "wuffy cabang kota",
+   "name": "Wuffy Space Cabang Kota Jogja",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jalan Pramuka 5F Pandeyan Umbulharjo, Yogyakarta",
+   "mentions": [
+    10
+   ]
+  },
+  {
+   "key": "oppio",
+   "name": "Oppio Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "address": "Jalan Nglengkong Besi Nomor 11 Area Sawah Sukoharjo Ngaglik Sleman",
+   "instagram": "oppio.coffee",
+   "mentions": [
+    10,
+    21
+   ]
+  },
+  {
+   "key": "sugara",
+   "name": "Sugara Milk",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jalan Lowanu Sorosutan Umbulharjo Yogyakarta",
+   "mentions": [
+    10
+   ]
+  },
+  {
+   "key": "kebon okay",
+   "name": "Kebon Okay",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jalan Gatotkaca RT 4/4 Ngemplak, Sinduharjo, Ngaglik Sleman",
+   "mentions": [
+    10
+   ]
+  },
+  {
+   "key": "loko shop malioboro",
+   "name": "Loko Coffee Shop Malioboro",
+   "type": "kafe",
+   "photogenic": false,
+   "mentions": [
+    11
+   ]
+  },
+  {
+   "key": "lestari corner",
+   "name": "Lestari Corner",
+   "type": "kafe",
+   "photogenic": false,
+   "mentions": [
+    11
+   ]
+  },
+  {
+   "key": "dummin ukdw",
+   "name": "Dummin Coffee & Space UKDW",
+   "type": "kafe",
+   "photogenic": false,
+   "mentions": [
+    11
+   ]
+  },
+  {
+   "key": "nako rumah sangrai",
+   "name": "Kopi Nako Rumah Sangrai",
+   "type": "kafe",
+   "photogenic": false,
+   "mentions": [
+    11
+   ]
+  },
+  {
+   "key": "28 taman siswa",
+   "name": "28 Coffee Taman Siswa",
+   "type": "kafe",
+   "photogenic": false,
+   "mentions": [
+    11
+   ]
+  },
+  {
+   "key": "meraya mentai",
+   "name": "Meraya Mentai",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Pogung Raya, Pogung Kidul, Sinduadi, Kec. Mlati, Kabupaten Sleman",
+   "mentions": [
+    12
+   ]
+  },
+  {
+   "key": "ramble",
+   "name": "Ramble Coffee",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Terban, Terban, Kec. Gondokusuman, Kota Yogyakarta",
+   "mentions": [
+    12
+   ]
+  },
+  {
+   "key": "murraya",
+   "name": "Murraya",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Juadi No.1, Kotabaru, Kec. Gondokusuman, Kota Yogyakarta",
+   "mentions": [
+    12
+   ]
+  },
+  {
+   "key": "volare",
+   "name": "Volare Coffee",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Demangan Baru No.2, Demangan Baru, Caturtunggal, Kec. Depok, Kabupaten Sleman",
+   "mentions": [
+    12
+   ]
+  },
+  {
+   "key": "eggish bake tugu",
+   "name": "Eggish Bake Tugu",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. P. Mangkubumi, Gowongan, Kec. Jetis, Kota Yogyakarta",
+   "mentions": [
+    12
+   ]
+  },
+  {
+   "key": "dear eleanor tea house",
+   "name": "Dear Eleanor Tea House",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Sartono No.811, Mantrijeron, Kec. Mantrijeron, Kota Yogyakarta",
+   "mentions": [
+    12
+   ]
+  },
+  {
+   "key": "28",
+   "name": "28 Coffee",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Gatak, Brajan, Tamantirto, Kec. Kasihan, Kabupaten Bantul",
+   "mentions": [
+    12
+   ]
+  },
+  {
+   "key": "bakso klenger ratu sari",
+   "name": "Bakso Klenger Ratu Sari",
+   "type": "kuliner",
+   "photogenic": false,
+   "mentions": [
+    13
+   ]
+  },
+  {
+   "key": "bakso balungan pak granat",
+   "name": "Bakso Balungan Pak Granat",
+   "type": "kuliner",
+   "photogenic": false,
+   "mentions": [
+    13
+   ]
+  },
+  {
+   "key": "bakso pa jero",
+   "name": "Bakso Pa'jero",
+   "type": "kuliner",
+   "photogenic": false,
+   "lat": -7.776769,
+   "lng": 110.38483,
+   "mentions": [
+    13
+   ]
+  },
+  {
+   "key": "bakso es buah pk pakuningratan",
+   "name": "Bakso dan Es Buah PK Pakuningratan",
+   "type": "kuliner",
+   "photogenic": false,
+   "mentions": [
+    13
+   ]
+  },
+  {
+   "key": "bubur ayam sari rasa",
+   "name": "Bubur Ayam Sari Rasa",
+   "type": "kuliner",
+   "photogenic": false,
+   "mentions": [
+    14
+   ]
+  },
+  {
+   "key": "bubur ayam tasik",
+   "name": "Bubur Ayam Tasik",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jalan Bugisan Selatan, Jomegatan, Kasihan, Bantul",
+   "mentions": [
+    14
+   ]
+  },
+  {
+   "key": "bubur roti",
+   "name": "Bubur Kopi Roti",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jalan Magelang Km 6, Sendangadi, Mlati, Sleman",
+   "mentions": [
+    14
+   ]
+  },
+  {
+   "key": "bubur ayam kupat tahu khas bandung",
+   "name": "Bubur Ayam dan Kupat Tahu Khas Bandung",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jalan KH. Ali Maksum Nomor 378, Panggungharjo, Sewon, Bantul",
+   "mentions": [
+    14
+   ]
+  },
+  {
+   "key": "bubur thailand khao jok",
+   "name": "Bubur Thailand Khao-Jok",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jalan Bhinneka Tunggal Ika, Caturtunggal, Depok, Sleman",
+   "mentions": [
+    14
+   ]
+  },
+  {
+   "key": "toko bubur suka cita",
+   "name": "Toko Bubur Suka Cita",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jalan Tambak Nomor 15, Ngestiharjo, Kasihan, Bantul",
+   "mentions": [
+    14
+   ]
+  },
+  {
+   "key": "bubur ayam bang gorby",
+   "name": "Bubur Ayam Bang Gorby",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jalan Sorowajan Baru Nomor 1, Banguntapan, Banguntapan, Bantul",
+   "mentions": [
+    14
+   ]
+  },
+  {
+   "key": "burjo murni",
+   "name": "Burjo Murni",
+   "type": "kuliner",
+   "photogenic": false,
+   "lat": -7.799076,
+   "lng": 110.352386,
+   "mentions": [
+    14
+   ]
+  },
+  {
+   "key": "bubur krecek hesti",
+   "name": "Bubur Krecek Hesti",
+   "type": "kuliner",
+   "photogenic": false,
+   "mentions": [
+    14
+   ]
+  },
+  {
+   "key": "bubur ayam bagong",
+   "name": "Bubur Ayam Bagong",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jalan Ngapak-Kentheng Nomor 11, Ngestiharjo, Kasihan, Bantul",
+   "mentions": [
+    14
+   ]
+  },
+  {
+   "key": "simetri",
+   "name": "Simetri Coffee Roasters",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "silol",
+   "name": "Silol Kopi & Eatery",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "space coffee roastery",
+   "name": "Space Coffee Roastery",
+   "type": "kafe",
+   "photogenic": true,
+   "lat": -7.766025,
+   "lng": 110.360655,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "tanamera",
+   "name": "Tanamera Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "lat": -7.782567,
+   "lng": 110.367632,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "jeeva",
+   "name": "Jeeva Yogyakarta",
+   "type": "kafe",
+   "photogenic": true,
+   "lat": -7.78481,
+   "lng": 110.375394,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "awor gallery",
+   "name": "Awor Gallery & Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "lat": -7.780282,
+   "lng": 110.373482,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "ekologi desk",
+   "name": "Ekologi Desk & Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "lat": -7.758332,
+   "lng": 110.392019,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "hayati",
+   "name": "Hayati Specialty Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "blanco books",
+   "name": "Blanco Coffee & Books",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "kebun buku",
+   "name": "Kebun Buku",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "main main",
+   "name": "Kafe Main Main",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "luk book",
+   "name": "LUK Coffee & Book",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "bawabuku arka",
+   "name": "Bawabuku & Arka Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "ailen",
+   "name": "Ailen Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "digilib caf",
+   "name": "DIGILIB Café",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "mojok store",
+   "name": "Mojok Store",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "klinik",
+   "name": "Klinik Kopi",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "theotraphi",
+   "name": "Theotraphi",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "rumah berdikari",
+   "name": "Rumah Berdikari",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    16
+   ]
+  },
+  {
+   "key": "petsaga",
+   "name": "Petsaga Yogyakarta",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Sorosutan No.6B, Sorosutan, Kec. Umbulharjo, Kota Yogyakarta",
+   "mentions": [
+    17
+   ]
+  },
+  {
+   "key": "blue butter",
+   "name": "Blue Butter",
+   "type": "kafe",
+   "photogenic": true,
+   "address": "Jl. Kemetiran Lor No.6, Pringgokusuman, Gedong Tengen, Kota Yogyakarta",
+   "mentions": [
+    17
+   ]
+  },
+  {
+   "key": "sua",
+   "name": "SUA Coffee",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl Kemetiran Lor GT II/671, Gedongtengen, Pringgokusuman, Kota Yogyakarta",
+   "lat": -7.793995,
+   "lng": 110.364784,
+   "mentions": [
+    17
+   ]
+  },
+  {
+   "key": "dasawarsa",
+   "name": "Dasawarsa Coffee Roasters",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Poncowinatan No.79, Cokrodiningratan, Kec. Jetis, Kota Yogyakarta",
+   "mentions": [
+    17
+   ]
+  },
+  {
+   "key": "middag koffiehuys",
+   "name": "Middag koffiehuys",
+   "type": "kafe",
+   "photogenic": true,
+   "address": "Jl. Jogonegaran No.48, Sosromenduran, Gedong Tengen, Kota Yogyakarta",
+   "mentions": [
+    17
+   ]
+  },
+  {
+   "key": "temanlama",
+   "name": "Temanlama Jogja",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Suroto No.5A, Kotabaru, Kec. Gondokusuman, Kota Yogyakarta",
+   "mentions": [
+    17
+   ]
+  },
+  {
+   "key": "toko oetama",
+   "name": "Toko Kopi Oetama",
+   "type": "kafe",
+   "photogenic": true,
+   "address": "Jl. Mayjend Sutoyo No.38, Mantrijeron, Kec. Mantrijeron, Kota Yogyakarta",
+   "mentions": [
+    17
+   ]
+  },
+  {
+   "key": "ministry of",
+   "name": "Ministry of Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    18
+   ]
+  },
+  {
+   "key": "adam s pastry",
+   "name": "Adam's Coffee & Pastry",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    18
+   ]
+  },
+  {
+   "key": "dropshot espresso bar",
+   "name": "Dropshot Espresso Bar",
+   "type": "kafe",
+   "photogenic": true,
+   "lat": -7.819342,
+   "lng": 110.373021,
+   "mentions": [
+    18
+   ]
+  },
+  {
+   "key": "viavia",
+   "name": "ViaVia Jogja",
+   "type": "kafe",
+   "photogenic": true,
+   "lat": -7.819365,
+   "lng": 110.371451,
+   "mentions": [
+    18
+   ]
+  },
+  {
+   "key": "nest donuts",
+   "name": "Nest Coffee & Donuts",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    18
+   ]
+  },
+  {
+   "key": "kebon pasundan",
+   "name": "Kebon Pasundan",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Gang Sangkal RT 3 Tarudan, Bangunharjo, Sewon, Bantul",
+   "mentions": [
+    19
+   ]
+  },
+  {
+   "key": "lalawuh sunda",
+   "name": "Lalawuh Sunda",
+   "type": "kuliner",
+   "photogenic": true,
+   "address": "Jl. Tambak, Kembang, Ngestiharjo, Kec. Kasihan, Kabupaten Bantul",
+   "mentions": [
+    19,
+    20
+   ]
+  },
+  {
+   "key": "galarasa",
+   "name": "Galarasa",
+   "type": "kuliner",
+   "photogenic": true,
+   "address": "Jl. DI Panjaitan No. 39 Mantrijeron, Yogyakarta",
+   "mentions": [
+    19
+   ]
+  },
+  {
+   "key": "djiwana",
+   "name": "Djiwana Cafe & Eatery",
+   "type": "kafe",
+   "photogenic": false,
+   "address": "Jl. Jatirejo, RT.01/RW.21, Jongke Tengah, Sendangadi, Kec. Mlati, Kabupaten Sleman",
+   "mentions": [
+    19
+   ]
+  },
+  {
+   "key": "warung eyup",
+   "name": "Warung Eyup",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Bedoyo, Wukirsari, Cangkringan, Sleman",
+   "lat": -7.643936,
+   "lng": 110.434071,
+   "mentions": [
+    19
+   ]
+  },
+  {
+   "key": "kampung kecil",
+   "name": "Kampung Kecil Yogyakarta",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jl. HOS Cokroaminoto, Tegalrejo, Kec. Tegalrejo, Kota Yogyakarta",
+   "mentions": [
+    19
+   ]
+  },
+  {
+   "key": "waroeng belik",
+   "name": "Waroeng Belik",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jl. S. Hartono Gandok, RT.1/RW.19, Tambakan, Sardonoharjo, Kec. Ngaglik, Kabupaten Sleman",
+   "mentions": [
+    19
+   ]
+  },
+  {
+   "key": "lor tinalah",
+   "name": "Lor Tinalah",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Kedungrong, Jl. Persandian, Daerah Istimewa Yogyakarta",
+   "mentions": [
+    19
+   ]
+  },
+  {
+   "key": "limasan klampox",
+   "name": "Limasan Klampox",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jl. Wonosari KM 8 Yogyakarta",
+   "mentions": [
+    19
+   ]
+  },
+  {
+   "key": "oemah canting",
+   "name": "Oemah Canting",
+   "type": "kuliner",
+   "photogenic": false,
+   "address": "Jl. Giriloyo, Manggung, Karang Kulon, Kec. Imogiri, Kabupaten Bantul",
+   "mentions": [
+    19
+   ]
+  },
+  {
+   "key": "secret garden",
+   "name": "Secret Garden",
+   "type": "kuliner",
+   "photogenic": true,
+   "lat": -7.80018,
+   "lng": 110.354196,
+   "mentions": [
+    20
+   ]
+  },
+  {
+   "key": "favor",
+   "name": "Favor Heritage",
+   "type": "kuliner",
+   "photogenic": true,
+   "mentions": [
+    20
+   ]
+  },
+  {
+   "key": "jungwok blue ocean",
+   "name": "Jungwok Blue Ocean",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    21
+   ]
+  },
+  {
+   "key": "mezzanine",
+   "name": "Mezzanine Eatery and Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    21
+   ]
+  },
+  {
+   "key": "marisini",
+   "name": "Marisini Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "lat": -7.733158,
+   "lng": 110.399313,
+   "mentions": [
+    21
+   ]
+  },
+  {
+   "key": "kallandra",
+   "name": "Kallandra Coffee",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    21
+   ]
+  },
+  {
+   "key": "filosofi",
+   "name": "Filosofi Kopi Jogja",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    21
+   ]
+  },
+  {
+   "key": "south shore",
+   "name": "South Shore",
+   "type": "kafe",
+   "photogenic": true,
+   "lat": -8.145883,
+   "lng": 110.60547,
+   "mentions": [
+    21
+   ]
+  },
+  {
+   "key": "estuary meeting collier",
+   "name": "Estuary Meeting & Collier",
+   "type": "kafe",
+   "photogenic": true,
+   "mentions": [
+    21
+   ]
+  },
+  {
+   "key": "on rock drini",
+   "name": "On The Rock Drini",
+   "type": "wisata",
+   "photogenic": false,
+   "mentions": [
+    22
+   ]
+  }
+ ],
+ "articles": [
+  {
+   "url": "https://food.detik.com/resto-dan-kafe/d-8813433/liburan-nataru-ke-jogja-mampir-ke-7-tempat-makan-keluarga-yang-asri-ini",
+   "title": "Liburan Nataru ke Jogja? Mampir ke 7 Tempat Makan Keluarga yang Asri Ini",
+   "publisher": "detikcom",
+   "date": "2026-12-26",
+   "items": [
+    {
+     "name": "Warung Watoe Gadjah",
+     "photogenic": false
+    },
+    {
+     "name": "Warung Kopi Klotok",
+     "photogenic": false
+    },
+    {
+     "name": "Jiwajawi Jogja",
+     "photogenic": false
+    },
+    {
+     "name": "Waroeng Pohon Omah Sawah",
+     "photogenic": false
+    },
+    {
+     "name": "Lemah Ledok Garden Resto",
+     "photogenic": false
+    },
+    {
+     "name": "Sendang Ayu Rumah Makan dan Pemancingan",
+     "photogenic": false
+    },
+    {
+     "name": "Joglo Pari Sewu",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://rri.co.id/yogyakarta/wisata/3002549/ibarbo-park-wisata-dunia-kartun-yang-instagramable",
+   "title": "Ibarbo Park, Wisata Dunia Kartun yang Instagramable",
+   "publisher": "RRI",
+   "date": "2026-12-23",
+   "items": [
+    {
+     "name": "Ibarbo Park",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.popbela.com/lifestyle/travel/tempat-wisata-di-yogyakarta-saat-libur-nataru-n3v01-00-fzpls-09mf51",
+   "title": "7 Tempat Wisata di Yogyakarta saat Libur Nataru yang Hits",
+   "publisher": "Popbela",
+   "date": "2026-12-22",
+   "items": [
+    {
+     "name": "Jalan Malioboro",
+     "photogenic": false
+    },
+    {
+     "name": "Candi Prambanan",
+     "photogenic": false
+    },
+    {
+     "name": "Keraton Ngayogyakarta Hadiningrat",
+     "photogenic": false
+    },
+    {
+     "name": "HeHa Sky View",
+     "instagram": "hehaskyview",
+     "photogenic": true
+    },
+    {
+     "name": "Obelix Sea View",
+     "instagram": "obelixseaview",
+     "photogenic": true
+    },
+    {
+     "name": "Pantai Parangtritis",
+     "photogenic": false
+    },
+    {
+     "name": "Gembira Loka Zoo",
+     "instagram": "gembiraloka.zoo",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://jogja.idntimes.com/food/dining-guide/kafe-dan-restoran-view-sungai-di-jogja-healing-sampai-kenyang-01-5fz5v-p6wh8m",
+   "title": "6 Kafe dan Restoran View Sungai di Jogja untuk Kulineran",
+   "publisher": "IDN Times",
+   "date": "2026-12-15",
+   "items": [
+    {
+     "name": "Resto Unagi & Udang Alam Kreo",
+     "address": "Jl. Raya Banjararum, Kliran, Sendangagung, Kec. Minggir, Kabupaten Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "Angkringan Kopi Joss Pak Tomi",
+     "address": "Jl. Abu Bakar Ali No.7, Kotabaru, Kec. Gondokusuman, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Kopi Opak #29",
+     "address": "Jl. Nasional III No.5, Karang Anom, Sitimulyo, Kec. Piyungan, Kabupaten Bantul",
+     "photogenic": false
+    },
+    {
+     "name": "Ono Kaline River Park",
+     "address": "Semaken, Banjararum, Kapanewon Kalibawang, Kabupaten Kulon Progo",
+     "photogenic": false
+    },
+    {
+     "name": "Ledok Sambi",
+     "address": "Jl. Sambi No.KM. 19,2, Area Sawah, Pakembinangun, Kec. Pakem, Kabupaten Sleman",
+     "instagram": "ledoksambiecopark",
+     "photogenic": false
+    },
+    {
+     "name": "IBAIA Coffee",
+     "address": "Jalan Noto Sukardjo, Ponason, Donoharjo, Kapanewon Ngaglik, Kabupaten Sleman",
+     "instagram": "ibaiacoffee",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://jogja.idntimes.com/food/dining-guide/resto-dan-kafe-di-jogja-kental-nuansa-bali-nyaman-buat-santai-01-5fz5v-54l7db",
+   "title": "Resto dan Kafe di Jogja dengan Nuansa Bali untuk Santai",
+   "publisher": "IDN Times",
+   "date": "2026-12-15",
+   "items": [
+    {
+     "name": "Segara by Inessya",
+     "address": "Rejosari, Kemadang, Kapanewon Tanjungsari, Kabupaten Gunung Kidul",
+     "instagram": "segara_inessya",
+     "photogenic": false
+    },
+    {
+     "name": "Suwatu By Milandbay",
+     "address": "Sumberwatu, Sambirejo, Kapanewon Prambanan, Kabupaten Sleman",
+     "instagram": "suwatu.by.milandbay",
+     "photogenic": false
+    },
+    {
+     "name": "Heha Ocean View",
+     "address": "Bolang, Girikarto, Kapanewon Panggang, Kabupaten Gunung Kidul",
+     "instagram": "hehaoceanview",
+     "photogenic": true
+    },
+    {
+     "name": "Cafe de Slili",
+     "address": "Jalan Pantai Krakal, Pule Gundes II, Sidoharjo, Kapanewon Tepus, Kabupaten Gunung Kidul",
+     "photogenic": false
+    },
+    {
+     "name": "Kalluna Jogja",
+     "address": "Jalan Sajiono Nomor 13, Kotabaru, Kapanewon Gondokusuman, Kota Yogyakarta",
+     "instagram": "kalluna_id",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://jogja.tribunnews.com/travel/1230612/7-kafe-nuansa-ghibli-di-jogja-untuk-healing-dari-sleman-sampai-borobudur",
+   "title": "7 Kafe Nuansa Ghibli di Jogja untuk Healing, dari Sleman sampai Borobudur",
+   "publisher": "Tribun Jogja",
+   "date": "2026-12-15",
+   "items": [
+    {
+     "name": "Wiratea Spices Bar",
+     "address": "Kampung Lawasan Heritage, Jl. Perumnas No. 31, Tempel, Caturtunggal, Depok, Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "House of Jayeng",
+     "address": "Jl. Jayeng Prawiran Gg. Tawes No. 18B, Purwokinanti, Pakualaman, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Tepian House",
+     "address": "Joho, Condongcatur, Depok, Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "Hidden Sixseven",
+     "address": "Jl. Gito Gati, kawasan Palagan, Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "Back On 13",
+     "address": "Pendopo Ndalem Notoyudan, GT 2/1303D, Pringgokusuman, Gedongtengen, Kota Yogyakarta",
+     "photogenic": true
+    },
+    {
+     "name": "Eloprogo Art House",
+     "address": "Dusun 1, Wanurejo, Borobudur, Magelang",
+     "photogenic": false
+    },
+    {
+     "name": "Lugaru Baru",
+     "address": "Jl. Maskumambang No. 18, Ngabean Wetan, Sinduharjo, Ngaglik, Sleman",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.idntimes.com/food/dining-guide/5-rekomendasi-kafe-terbaru-di-jogja-cocok-buat-nongkrong-di-akhir-pekan-c1c2-01-9w8kf-xlkmhq",
+   "title": "Kafe Terbaru di Jogja untuk Nongkrong saat Akhir Pekan",
+   "publisher": "IDN Times",
+   "date": "2026-12-13",
+   "items": [
+    {
+     "name": "Calma North East",
+     "address": "Jalan Pringgondani, Gedongan Lor, Wedomartani, Kecamatan Ngemplak, Kabupaten Sleman",
+     "instagram": "calma.northeast",
+     "photogenic": false
+    },
+    {
+     "name": "Kedai Kopi Gimbo",
+     "address": "Jalan Tajem Baru, Tajem, Maguwoharjo, Kecamatan Depok, Kabupaten Sleman",
+     "instagram": "kedaikopigimbo",
+     "photogenic": false
+    },
+    {
+     "name": "Around Coffee",
+     "address": "Jalan Cenderawasih Nomor 7, Mrican, Caturtunggal, Kecamatan Depok, Kabupaten Sleman",
+     "instagram": "around___coffee",
+     "photogenic": true
+    },
+    {
+     "name": "Mitts Cafe",
+     "address": "Jalan Tirtodipuran Nomor 47, Mantrijeron, Kota Yogyakarta",
+     "instagram": "mitts.cafe",
+     "photogenic": true
+    },
+    {
+     "name": "Oh Brew Kotabaru",
+     "address": "Jalan Sajiono Nomor 13, Kotabaru, Kecamatan Gondokusuman, Kota Yogyakarta",
+     "instagram": "ohbrew_",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://jogja.idntimes.com/food/dining-guide/kafe-hidden-gems-di-jogja-c1c2-01-5fz5v-9q6jhm",
+   "title": "7 Kafe Hidden Gems di Jogja, Tempat Tenang untuk WFC",
+   "publisher": "IDN Times",
+   "date": "2026-12-06",
+   "items": [
+    {
+     "name": "Jagongan Coffee Roaster",
+     "photogenic": false
+    },
+    {
+     "name": "Bonbale Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Suara Dewandaru",
+     "instagram": "suaradewandaru",
+     "photogenic": false
+    },
+    {
+     "name": "Tepian House Jogja",
+     "photogenic": false
+    },
+    {
+     "name": "Inmigunani",
+     "instagram": "in.migunani",
+     "photogenic": false
+    },
+    {
+     "name": "Inspitea",
+     "photogenic": false
+    },
+    {
+     "name": "1825 Brew",
+     "instagram": "1825.brew",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://jogja.idntimes.com/travel/destination/rekomendasi-museum-paling-estetik-di-jogja-00-kf7vq-2026n2",
+   "title": "9 Rekomendasi Museum Paling Estetik di Jogja, Wajib Datang!",
+   "publisher": "IDN Times",
+   "date": "2026-12-04",
+   "items": [
+    {
+     "name": "Museum Sonobudoyo",
+     "photogenic": true
+    },
+    {
+     "name": "Museum Benteng Vredeburg",
+     "photogenic": true
+    },
+    {
+     "name": "Museum Pusat TNI AU Dirgantara Mandala",
+     "photogenic": true
+    },
+    {
+     "name": "Museum Ullen Sentalu",
+     "photogenic": true
+    },
+    {
+     "name": "Museum Affandi",
+     "photogenic": true
+    },
+    {
+     "name": "Museum Jogja Kembali",
+     "photogenic": true
+    },
+    {
+     "name": "Jogja National Museum",
+     "photogenic": true
+    },
+    {
+     "name": "History of Java Museum",
+     "photogenic": true
+    },
+    {
+     "name": "Museum Sandi",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://jogja.idntimes.com/travel/destination/9-spot-foto-di-jogja-estetik-bikin-liburan-tambah-berkesan-00-kf7vq-58tnpn",
+   "title": "9 Spot Foto di Jogja Estetik Bikin Liburan Tambah Berkesan",
+   "publisher": "IDN Times",
+   "date": "2026-11-30",
+   "items": [
+    {
+     "name": "Taman Sari Water Castle",
+     "address": "Jl. Taman Sari / Patehan, Kecamatan Kraton, Kota Yogyakarta",
+     "photogenic": true
+    },
+    {
+     "name": "Hutan Pinus Mangunan",
+     "address": "Kawasan Sukorame / Mangunan, Kecamatan Dlingo, Kabupaten Bantul",
+     "photogenic": true
+    },
+    {
+     "name": "HeHa Sky View",
+     "address": "Jl. Dlingo–Patuk No. 2, Patuk, Kabupaten Gunungkidul",
+     "instagram": "hehaskyview",
+     "photogenic": true
+    },
+    {
+     "name": "Pinus Pengger",
+     "address": "Desa Terong, Kecamatan Dlingo, Kabupaten Bantul",
+     "photogenic": true
+    },
+    {
+     "name": "Museum Benteng Vredeburg",
+     "address": "Jl. Margo Mulyo No. 6, Ngupasan, Kecamatan Gondomanan, Kota Yogyakarta",
+     "photogenic": true
+    },
+    {
+     "name": "The Lost World Castle",
+     "address": "Jl. Petung Merapi, Petung, Kepuharjo, Kecamatan Cangkringan, Kabupaten Sleman",
+     "instagram": "thelostworldcastle",
+     "photogenic": true
+    },
+    {
+     "name": "Pecinan Ketandan",
+     "address": "Kawasan Kampung Ketandan, Ngupasan, Kecamatan Gondomanan, Kota Yogyakarta",
+     "photogenic": true
+    },
+    {
+     "name": "Sindu Kusuma Edupark",
+     "address": "Jl. Jambon, Sinduadi, Kecamatan Mlati, Kabupaten Sleman",
+     "photogenic": true
+    },
+    {
+     "name": "Candi Ratu Boko",
+     "address": "Jl. Raya Piyungan–Prambanan No. KM 2, Bokoharjo, Kecamatan Prambanan, Kabupaten Sleman",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://jogja.idntimes.com/food/dining-guide/7-kafe-ramah-anak-di-jogja-ada-playground-sampai-mini-zoo-01-5mzl8-7clykl",
+   "title": "Kafe Ramah Anak di Jogja dengan Playground dan Mini Zoo",
+   "publisher": "IDN Times",
+   "date": "2026-11-24",
+   "items": [
+    {
+     "name": "Lotus Mio",
+     "address": "Mejing, Kalirandu, Bangunjiwo, Bantul",
+     "photogenic": false
+    },
+    {
+     "name": "Rajaklana",
+     "address": "Jalan Lembah Wisata Sembung, Balecatur, Gamping, Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "De Tropen",
+     "address": "Jalan Amerta Raya nomor 89B Jongkang, Sariharjo, Sleman",
+     "instagram": "detropenjogjakitchen",
+     "photogenic": false
+    },
+    {
+     "name": "Wuffy Space Cabang Kota Jogja",
+     "address": "Jalan Pramuka 5F Pandeyan Umbulharjo, Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Oppio Coffee",
+     "address": "Jalan Nglengkong Besi Nomor 11 Area Sawah Sukoharjo Ngaglik Sleman",
+     "instagram": "oppio.coffee",
+     "photogenic": false
+    },
+    {
+     "name": "Sugara Milk",
+     "address": "Jalan Lowanu Sorosutan Umbulharjo Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Kebon Okay",
+     "address": "Jalan Gatotkaca RT 4/4 Ngemplak, Sinduharjo, Ngaglik Sleman",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://www.detik.com/jogja/kuliner/d-8762196/cocok-buat-nugas-ngopi-ini-5-kafe-24-jam-di-yogya-yang-ada-di-grabfood",
+   "title": "Cocok buat Nugas & Ngopi, Ini 5 Kafe 24 Jam di Yogya yang Ada di GrabFood",
+   "publisher": "detikcom",
+   "date": "2026-11-20",
+   "items": [
+    {
+     "name": "Loko Coffee Shop Malioboro",
+     "photogenic": false
+    },
+    {
+     "name": "Lestari Corner",
+     "photogenic": false
+    },
+    {
+     "name": "Dummin Coffee & Space UKDW",
+     "photogenic": false
+    },
+    {
+     "name": "Kopi Nako Rumah Sangrai",
+     "photogenic": false
+    },
+    {
+     "name": "28 Coffee Taman Siswa",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://jogja.tribunnews.com/travel/1228272/tengah-digandrungi-ini-7-kafe-di-jogja-yang-punya-menu-minuman-ube",
+   "title": "Tengah Digandrungi, Ini 7 Kafe di Jogja yang Punya Menu Minuman Ube",
+   "publisher": "Tribun Jogja",
+   "date": "2026-11-18",
+   "items": [
+    {
+     "name": "Meraya Mentai",
+     "address": "Jl. Pogung Raya, Pogung Kidul, Sinduadi, Kec. Mlati, Kabupaten Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "Ramble Coffee",
+     "address": "Jl. Terban, Terban, Kec. Gondokusuman, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Murraya",
+     "address": "Jl. Juadi No.1, Kotabaru, Kec. Gondokusuman, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Volare Coffee",
+     "address": "Jl. Demangan Baru No.2, Demangan Baru, Caturtunggal, Kec. Depok, Kabupaten Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "Eggish Bake Tugu",
+     "address": "Jl. P. Mangkubumi, Gowongan, Kec. Jetis, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Dear Eleanor Tea House",
+     "address": "Jl. Sartono No.811, Mantrijeron, Kec. Mantrijeron, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "28 Coffee",
+     "address": "Jl. Gatak, Brajan, Tamantirto, Kec. Kasihan, Kabupaten Bantul",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://style.tribunnews.com/life/374287/5-bakso-enak-dan-paling-viral-di-jogja-sepanjang-2026-selalu-ramai-hingga-rela-antre",
+   "title": "5 Bakso Enak dan Paling Viral di Jogja Sepanjang 2026, Selalu Ramai hingga Rela Antre - TribunStyle.com",
+   "publisher": "Tribunnews",
+   "date": "2026-06-29",
+   "items": [
+    {
+     "name": "Bakso Klenger Ratu Sari",
+     "photogenic": false
+    },
+    {
+     "name": "Bakso Balungan Pak Granat",
+     "photogenic": false
+    },
+    {
+     "name": "Bakso Pa'jero",
+     "photogenic": false
+    },
+    {
+     "name": "Bakso dan Es Buah PK Pakuningratan",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://www.detik.com/jogja/kuliner/d-8530334/10-tempat-makan-bubur-hidden-gem-di-jogja-untuk-pagi-hari-weekend-lezat",
+   "title": "10 Tempat Makan Bubur Hidden Gem di Jogja untuk Pagi Hari Weekend, Lezat!",
+   "publisher": "detikcom",
+   "date": "2026-06-13",
+   "items": [
+    {
+     "name": "Bubur Ayam Sari Rasa",
+     "photogenic": false
+    },
+    {
+     "name": "Bubur Ayam Tasik",
+     "address": "Jalan Bugisan Selatan, Jomegatan, Kasihan, Bantul",
+     "photogenic": false
+    },
+    {
+     "name": "Bubur Kopi Roti",
+     "address": "Jalan Magelang Km 6, Sendangadi, Mlati, Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "Bubur Ayam dan Kupat Tahu Khas Bandung",
+     "address": "Jalan KH. Ali Maksum Nomor 378, Panggungharjo, Sewon, Bantul",
+     "photogenic": false
+    },
+    {
+     "name": "Bubur Thailand Khao-Jok",
+     "address": "Jalan Bhinneka Tunggal Ika, Caturtunggal, Depok, Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "Toko Bubur Suka Cita",
+     "address": "Jalan Tambak Nomor 15, Ngestiharjo, Kasihan, Bantul",
+     "photogenic": false
+    },
+    {
+     "name": "Bubur Ayam Bang Gorby",
+     "address": "Jalan Sorowajan Baru Nomor 1, Banguntapan, Banguntapan, Bantul",
+     "photogenic": false
+    },
+    {
+     "name": "Burjo Murni",
+     "photogenic": false
+    },
+    {
+     "name": "Bubur Krecek Hesti",
+     "photogenic": false
+    },
+    {
+     "name": "Bubur Ayam Bagong",
+     "address": "Jalan Ngapak-Kentheng Nomor 11, Ngestiharjo, Kasihan, Bantul",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://travel.detik.com/domestic-destination/d-8528004/5-rekomendasi-wahana-seru-dan-info-tiket-ibarbo-park-terbaru-2026",
+   "title": "5 Rekomendasi Wahana Seru dan Info Tiket Ibarbo Park Terbaru 2026",
+   "publisher": "detikcom",
+   "date": "2026-06-11",
+   "items": [
+    {
+     "name": "Ibarbo Park",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://radarnganjuk.jawapos.com/amp/culinary/2606090005/19-viral-cafes-in-yogyakarta-with-stunning-views-aesthetic-interiors-and-trendy-atmospheres",
+   "title": "19 Viral Cafés in Yogyakarta with Stunning Views, Aesthetic Interiors, and Trendy Atmospheres",
+   "publisher": "Jawa Pos",
+   "date": "2026-06-09",
+   "items": [
+    {
+     "name": "Simetri Coffee Roasters",
+     "photogenic": true
+    },
+    {
+     "name": "Silol Kopi & Eatery",
+     "photogenic": true
+    },
+    {
+     "name": "Space Coffee Roastery",
+     "photogenic": true
+    },
+    {
+     "name": "Tanamera Coffee",
+     "photogenic": true
+    },
+    {
+     "name": "Jeeva Yogyakarta",
+     "photogenic": true
+    },
+    {
+     "name": "Awor Gallery & Coffee",
+     "photogenic": true
+    },
+    {
+     "name": "Ekologi Desk & Coffee",
+     "photogenic": true
+    },
+    {
+     "name": "Hayati Specialty Coffee",
+     "photogenic": true
+    },
+    {
+     "name": "Blanco Coffee & Books",
+     "photogenic": true
+    },
+    {
+     "name": "Kebun Buku",
+     "photogenic": true
+    },
+    {
+     "name": "Kafe Main Main",
+     "photogenic": true
+    },
+    {
+     "name": "LUK Coffee & Book",
+     "photogenic": true
+    },
+    {
+     "name": "Bawabuku & Arka Coffee",
+     "photogenic": true
+    },
+    {
+     "name": "Ailen Coffee",
+     "photogenic": true
+    },
+    {
+     "name": "DIGILIB Café",
+     "photogenic": true
+    },
+    {
+     "name": "Mojok Store",
+     "photogenic": true
+    },
+    {
+     "name": "Klinik Kopi",
+     "photogenic": true
+    },
+    {
+     "name": "Theotraphi",
+     "photogenic": true
+    },
+    {
+     "name": "Rumah Berdikari",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.detik.com/jogja/plesir/d-8471001/7-cafe-kucing-di-jogja-dan-menunya-asiknya-ngopi-dan-nongkrong-bersama-anabul",
+   "title": "7 Cafe Kucing di Jogja dan Menunya, Asiknya Ngopi dan Nongkrong Bersama Anabul",
+   "publisher": "detikcom",
+   "date": "2026-05-02",
+   "items": [
+    {
+     "name": "Petsaga Yogyakarta",
+     "address": "Jl. Sorosutan No.6B, Sorosutan, Kec. Umbulharjo, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Blue Butter",
+     "address": "Jl. Kemetiran Lor No.6, Pringgokusuman, Gedong Tengen, Kota Yogyakarta",
+     "photogenic": true
+    },
+    {
+     "name": "SUA Coffee",
+     "address": "Jl Kemetiran Lor GT II/671, Gedongtengen, Pringgokusuman, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Dasawarsa Coffee Roasters",
+     "address": "Jl. Poncowinatan No.79, Cokrodiningratan, Kec. Jetis, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Middag koffiehuys",
+     "address": "Jl. Jogonegaran No.48, Sosromenduran, Gedong Tengen, Kota Yogyakarta",
+     "photogenic": true
+    },
+    {
+     "name": "Temanlama Jogja",
+     "address": "Jl. Suroto No.5A, Kotabaru, Kec. Gondokusuman, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Toko Kopi Oetama",
+     "address": "Jl. Mayjend Sutoyo No.38, Mantrijeron, Kec. Mantrijeron, Kota Yogyakarta",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://food.detik.com/resto-dan-kafe/d-8429653/nongkrong-seru-di-prawirotaman-jogja-ada-5-kafe-estetik-buat-ngopi-pagi",
+   "title": "Nongkrong Seru di Prawirotaman Jogja, Ada 5 Kafe Estetik Buat Ngopi Pagi",
+   "publisher": "detikcom",
+   "date": "2026-04-05",
+   "items": [
+    {
+     "name": "Ministry of Coffee",
+     "photogenic": true
+    },
+    {
+     "name": "Adam's Coffee & Pastry",
+     "photogenic": true
+    },
+    {
+     "name": "Dropshot Espresso Bar",
+     "photogenic": true
+    },
+    {
+     "name": "ViaVia Jogja",
+     "photogenic": true
+    },
+    {
+     "name": "Nest Coffee & Donuts",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.detik.com/jogja/kuliner/d-8417803/10-tempat-makan-luas-dengan-view-bagus-di-jogja-cocok-untuk-halal-bihalal",
+   "title": "10 Tempat Makan Luas dengan View Bagus di Jogja, Cocok untuk Halal Bihalal",
+   "publisher": "detikcom",
+   "date": "2026-03-27",
+   "items": [
+    {
+     "name": "Kebon Pasundan",
+     "address": "Gang Sangkal RT 3 Tarudan, Bangunharjo, Sewon, Bantul",
+     "photogenic": false
+    },
+    {
+     "name": "Lalawuh Sunda",
+     "address": "Jl. Tambak, Kembang, Ngestiharjo, Kec. Kasihan, Kabupaten Bantul",
+     "photogenic": false
+    },
+    {
+     "name": "Galarasa",
+     "address": "Jl. DI Panjaitan No. 39 Mantrijeron, Yogyakarta",
+     "photogenic": true
+    },
+    {
+     "name": "Djiwana Cafe & Eatery",
+     "address": "Jl. Jatirejo, RT.01/RW.21, Jongke Tengah, Sendangadi, Kec. Mlati, Kabupaten Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "Warung Eyup",
+     "address": "Bedoyo, Wukirsari, Cangkringan, Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "Kampung Kecil Yogyakarta",
+     "address": "Jl. HOS Cokroaminoto, Tegalrejo, Kec. Tegalrejo, Kota Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Waroeng Belik",
+     "address": "Jl. S. Hartono Gandok, RT.1/RW.19, Tambakan, Sardonoharjo, Kec. Ngaglik, Kabupaten Sleman",
+     "photogenic": false
+    },
+    {
+     "name": "Lor Tinalah",
+     "address": "Kedungrong, Jl. Persandian, Daerah Istimewa Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Limasan Klampox",
+     "address": "Jl. Wonosari KM 8 Yogyakarta",
+     "photogenic": false
+    },
+    {
+     "name": "Oemah Canting",
+     "address": "Jl. Giriloyo, Manggung, Karang Kulon, Kec. Imogiri, Kabupaten Bantul",
+     "photogenic": false
+    }
+   ]
+  },
+  {
+   "url": "https://www.detik.com/jogja/kuliner/d-8368593/7-tempat-buka-bersama-di-jogja-yang-enak-dan-aesthetic-ada-banyak-resto-baru",
+   "title": "7 Tempat Buka Bersama di Jogja yang Enak dan Aesthetic, Ada Banyak Resto Baru!",
+   "publisher": "detikcom",
+   "date": "2026-02-23",
+   "items": [
+    {
+     "name": "Secret Garden",
+     "photogenic": true
+    },
+    {
+     "name": "Favor Heritage",
+     "photogenic": true
+    },
+    {
+     "name": "Lalawuh Sunda",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://explorenusantara.co.id/cafe-instagramable-jogja-2026/",
+   "title": "10 Cafe Paling Instagramable di Jogja 2026 yang Lagi Viral",
+   "publisher": "Explore Nusantara",
+   "date": "2026-02-19",
+   "items": [
+    {
+     "name": "Jungwok Blue Ocean",
+     "photogenic": true
+    },
+    {
+     "name": "Mezzanine Eatery and Coffee",
+     "photogenic": true
+    },
+    {
+     "name": "Kalluna",
+     "photogenic": true
+    },
+    {
+     "name": "Marisini Coffee",
+     "photogenic": true
+    },
+    {
+     "name": "Oppio Coffee Milk",
+     "photogenic": true
+    },
+    {
+     "name": "HeHa Sky View",
+     "photogenic": true
+    },
+    {
+     "name": "Kallandra Coffee",
+     "photogenic": true
+    },
+    {
+     "name": "Filosofi Kopi Jogja",
+     "photogenic": true
+    },
+    {
+     "name": "South Shore",
+     "photogenic": true
+    },
+    {
+     "name": "Estuary Meeting & Collier",
+     "photogenic": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.detik.com/jogja/plesir/d-8284713/on-the-rock-drini-destinasi-wisata-baru-di-gunungkidul-yang-lagi-viral",
+   "title": "On The Rock Drini: Destinasi Wisata Baru di Gunungkidul yang Lagi Viral",
+   "publisher": "detikcom",
+   "date": "2025-12-30",
+   "items": [
+    {
+     "name": "On The Rock Drini",
+     "photogenic": false
+    }
+   ]
+  }
+ ],
+ "locations": {
+  "28": {
+   "tried": "2026-12-27"
+  },
+  "warung watoe gadjah": {
+   "tried": "2026-12-27"
+  },
+  "warung klotok": {
+   "tried": "2026-12-27"
+  },
+  "jiwajawi": {
+   "lat": -7.840291,
+   "lng": 110.292289
+  },
+  "waroeng pohon omah sawah": {
+   "tried": "2026-12-27"
+  },
+  "lemah ledok garden": {
+   "tried": "2026-12-27"
+  },
+  "sendang ayu rumah makan pemancingan": {
+   "tried": "2026-12-27"
+  },
+  "joglo pari sewu": {
+   "lat": -7.7428,
+   "lng": 110.446465
+  },
+  "ibarbo": {
+   "tried": "2026-12-27"
+  },
+  "jalan malioboro": {
+   "lat": -7.793248,
+   "lng": 110.365775
+  },
+  "candi prambanan": {
+   "lat": -7.752227,
+   "lng": 110.491533
+  },
+  "keraton ngayogyakarta hadiningrat": {
+   "tried": "2026-12-27"
+  },
+  "heha sky view": {
+   "lat": -7.84913,
+   "lng": 110.478226
+  },
+  "obelix sea view": {
+   "tried": "2026-12-27"
+  },
+  "parangtritis": {
+   "lat": -8.027283,
+   "lng": 110.337008
+  },
+  "gembira loka zoo": {
+   "tried": "2026-12-27"
+  },
+  "unagi udang alam kreo": {
+   "tried": "2026-12-27"
+  },
+  "angkringan joss pak tomi": {
+   "tried": "2026-12-27"
+  },
+  "opak 29": {
+   "tried": "2026-12-27"
+  },
+  "ono kaline river": {
+   "tried": "2026-12-27"
+  },
+  "ledok sambi": {
+   "tried": "2026-12-27"
+  },
+  "ibaia": {
+   "tried": "2026-12-27"
+  },
+  "segara inessya": {
+   "tried": "2026-12-27"
+  },
+  "suwatu milandbay": {
+   "tried": "2026-12-27"
+  },
+  "heha ocean view": {
+   "lat": -8.104433,
+   "lng": 110.460484
+  },
+  "de slili": {
+   "tried": "2026-12-27"
+  },
+  "kalluna": {
+   "tried": "2026-12-27"
+  },
+  "wiratea spices bar": {
+   "tried": "2026-12-27"
+  },
+  "house of jayeng": {
+   "tried": "2026-12-27"
+  },
+  "tepian house": {
+   "tried": "2026-12-27"
+  },
+  "hidden sixseven": {
+   "tried": "2026-12-27"
+  },
+  "back on 13": {
+   "tried": "2026-12-27"
+  },
+  "eloprogo art house": {
+   "tried": "2026-12-27"
+  },
+  "lugaru baru": {
+   "tried": "2026-12-27"
+  },
+  "calma north east": {
+   "tried": "2026-12-27"
+  },
+  "kedai gimbo": {
+   "tried": "2026-12-27"
+  },
+  "around": {
+   "tried": "2026-12-27"
+  },
+  "mitts": {
+   "tried": "2026-12-27"
+  },
+  "oh brew": {
+   "tried": "2026-12-27"
+  },
+  "jagongan roaster": {
+   "tried": "2026-12-27"
+  },
+  "bonbale": {
+   "tried": "2026-12-27"
+  },
+  "suara dewandaru": {
+   "tried": "2026-12-27"
+  },
+  "inmigunani": {
+   "tried": "2026-12-27"
+  },
+  "inspitea": {
+   "tried": "2026-12-27"
+  },
+  "1825 brew": {
+   "tried": "2026-12-27"
+  },
+  "museum sonobudoyo": {
+   "tried": "2026-12-27"
+  },
+  "museum benteng vredeburg": {
+   "tried": "2026-12-27"
+  },
+  "museum pusat tni au dirgantara mandala": {
+   "lat": -7.789708,
+   "lng": 110.416231
+  },
+  "museum ullen sentalu": {
+   "lat": -7.597648,
+   "lng": 110.423396
+  },
+  "museum affandi": {
+   "lat": -7.782754,
+   "lng": 110.396332
+  },
+  "museum kembali": {
+   "tried": "2026-12-27"
+  },
+  "national museum": {
+   "lat": -7.800061,
+   "lng": 110.353239
+  },
+  "history of java museum": {
+   "tried": "2026-12-27"
+  },
+  "museum sandi": {
+   "lat": -7.78465,
+   "lng": 110.371092
+  },
+  "taman sari water castle": {
+   "lat": -7.810032,
+   "lng": 110.359153
+  },
+  "hutan pinus mangunan": {
+   "tried": "2026-12-27"
+  },
+  "pinus pengger": {
+   "tried": "2026-12-27"
+  },
+  "lost world castle": {
+   "lat": -7.603796,
+   "lng": 110.451254
+  },
+  "pecinan ketandan": {
+   "tried": "2026-12-27"
+  },
+  "sindu kusuma edupark": {
+   "lat": -7.765889,
+   "lng": 110.355775
+  },
+  "candi ratu boko": {
+   "tried": "2026-12-27"
+  },
+  "lotus mio": {
+   "lat": -7.818349,
+   "lng": 110.36336
+  },
+  "rajaklana": {
+   "lat": -7.82986,
+   "lng": 110.287741
+  },
+  "de tropen": {
+   "tried": "2026-12-27"
+  },
+  "wuffy cabang kota": {
+   "tried": "2026-12-27"
+  },
+  "oppio": {
+   "tried": "2026-12-27"
+  },
+  "sugara": {
+   "tried": "2026-12-27"
+  },
+  "kebon okay": {
+   "tried": "2026-12-27"
+  },
+  "loko shop malioboro": {
+   "tried": "2026-12-27"
+  },
+  "lestari corner": {
+   "tried": "2026-12-27"
+  },
+  "dummin ukdw": {
+   "tried": "2026-12-27"
+  },
+  "nako rumah sangrai": {
+   "tried": "2026-12-27"
+  },
+  "28 taman siswa": {
+   "tried": "2026-12-27"
+  },
+  "meraya mentai": {
+   "tried": "2026-12-27"
+  },
+  "ramble": {
+   "tried": "2026-12-27"
+  },
+  "murraya": {
+   "tried": "2026-12-27"
+  },
+  "volare": {
+   "tried": "2026-12-27"
+  },
+  "eggish bake tugu": {
+   "tried": "2026-12-27"
+  },
+  "dear eleanor tea house": {
+   "tried": "2026-12-27"
+  },
+  "bakso klenger ratu sari": {
+   "tried": "2026-12-27"
+  },
+  "bakso balungan pak granat": {
+   "tried": "2026-12-27"
+  },
+  "bakso pa jero": {
+   "lat": -7.776769,
+   "lng": 110.38483
+  },
+  "bakso es buah pk pakuningratan": {
+   "tried": "2026-12-27"
+  },
+  "bubur ayam sari rasa": {
+   "tried": "2026-12-27"
+  },
+  "bubur ayam tasik": {
+   "tried": "2026-12-27"
+  },
+  "bubur roti": {
+   "tried": "2026-12-27"
+  },
+  "bubur ayam kupat tahu khas bandung": {
+   "tried": "2026-12-27"
+  },
+  "bubur thailand khao jok": {
+   "tried": "2026-12-27"
+  },
+  "toko bubur suka cita": {
+   "tried": "2026-12-27"
+  },
+  "bubur ayam bang gorby": {
+   "tried": "2026-12-27"
+  },
+  "burjo murni": {
+   "lat": -7.799076,
+   "lng": 110.352386
+  },
+  "bubur krecek hesti": {
+   "tried": "2026-12-27"
+  },
+  "bubur ayam bagong": {
+   "tried": "2026-12-27"
+  },
+  "simetri": {
+   "tried": "2026-12-27"
+  },
+  "silol": {
+   "tried": "2026-12-27"
+  },
+  "space coffee roastery": {
+   "lat": -7.766025,
+   "lng": 110.360655
+  },
+  "tanamera": {
+   "lat": -7.782567,
+   "lng": 110.367632
+  },
+  "jeeva": {
+   "lat": -7.78481,
+   "lng": 110.375394
+  },
+  "awor gallery": {
+   "lat": -7.780282,
+   "lng": 110.373482
+  },
+  "ekologi desk": {
+   "lat": -7.758332,
+   "lng": 110.392019
+  },
+  "hayati": {
+   "tried": "2026-12-27"
+  },
+  "blanco books": {
+   "tried": "2026-12-27"
+  },
+  "kebun buku": {
+   "tried": "2026-12-27"
+  },
+  "main main": {
+   "tried": "2026-12-27"
+  },
+  "luk book": {
+   "tried": "2026-12-27"
+  },
+  "bawabuku arka": {
+   "tried": "2026-12-27"
+  },
+  "ailen": {
+   "tried": "2026-12-27"
+  },
+  "digilib caf": {
+   "tried": "2026-12-27"
+  },
+  "mojok store": {
+   "tried": "2026-12-27"
+  },
+  "klinik": {
+   "tried": "2026-12-27"
+  },
+  "theotraphi": {
+   "tried": "2026-12-27"
+  },
+  "rumah berdikari": {
+   "tried": "2026-12-27"
+  },
+  "petsaga": {
+   "tried": "2026-12-27"
+  },
+  "blue butter": {
+   "tried": "2026-12-27"
+  },
+  "sua": {
+   "lat": -7.793995,
+   "lng": 110.364784
+  },
+  "dasawarsa": {
+   "tried": "2026-12-27"
+  },
+  "middag koffiehuys": {
+   "tried": "2026-12-27"
+  },
+  "temanlama": {
+   "tried": "2026-12-27"
+  },
+  "toko oetama": {
+   "tried": "2026-12-27"
+  },
+  "ministry of": {
+   "tried": "2026-12-27"
+  },
+  "adam s pastry": {
+   "tried": "2026-12-27"
+  },
+  "dropshot espresso bar": {
+   "lat": -7.819342,
+   "lng": 110.373021
+  },
+  "viavia": {
+   "lat": -7.819365,
+   "lng": 110.371451
+  },
+  "nest donuts": {
+   "tried": "2026-12-27"
+  },
+  "kebon pasundan": {
+   "tried": "2026-12-27"
+  },
+  "lalawuh sunda": {
+   "tried": "2026-12-27"
+  },
+  "galarasa": {
+   "tried": "2026-12-27"
+  },
+  "djiwana": {
+   "tried": "2026-12-27"
+  },
+  "warung eyup": {
+   "lat": -7.643936,
+   "lng": 110.434071
+  },
+  "kampung kecil": {
+   "tried": "2026-12-27"
+  },
+  "waroeng belik": {
+   "tried": "2026-12-27"
+  },
+  "lor tinalah": {
+   "tried": "2026-12-27"
+  },
+  "limasan klampox": {
+   "tried": "2026-12-27"
+  },
+  "oemah canting": {
+   "tried": "2026-12-27"
+  },
+  "secret garden": {
+   "lat": -7.80018,
+   "lng": 110.354196
+  },
+  "favor": {
+   "tried": "2026-12-27"
+  },
+  "jungwok blue ocean": {
+   "tried": "2026-12-27"
+  },
+  "mezzanine": {
+   "tried": "2026-12-27"
+  },
+  "marisini": {
+   "lat": -7.733158,
+   "lng": 110.399313
+  },
+  "kallandra": {
+   "tried": "2026-12-27"
+  },
+  "filosofi": {
+   "tried": "2026-12-27"
+  },
+  "south shore": {
+   "lat": -8.145883,
+   "lng": 110.60547
+  },
+  "estuary meeting collier": {
+   "tried": "2026-12-27"
+  },
+  "on rock drini": {
+   "tried": "2026-12-27"
+  }
+ }
+}

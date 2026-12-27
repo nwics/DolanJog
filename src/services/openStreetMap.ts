@@ -126,6 +126,7 @@ export function parseElements(elements: OsmElement[]) {
       deskripsi: tags["description:id"] || tags.description,
       foto: osmPhotos(tags),
       sumber: { judul: "OpenStreetMap", url: `https://www.openstreetmap.org/${el.type}/${el.id}` },
+      wikipedia: tags.wikipedia?.match(/^id:(.+)$/)?.[1].replace(/_/g, " "),
       wikidata: tags.wikidata,
     });
   }
@@ -159,34 +160,41 @@ async function queryOverpass(): Promise<OsmElement[]> {
   throw failure;
 }
 
-/** Foto utama (P18) dari Wikidata; kegagalan di sini tidak menggagalkan daftar. */
-async function wikidataPhotos(ids: string[]) {
+/** Foto utama (P18) dan judul artikel dari Wikidata; kegagalan di sini tidak menggagalkan daftar. */
+async function wikidataDetails(ids: string[]) {
   const photos = new Map<string, string>();
+  const articles = new Map<string, string>();
   const batches = Array.from({ length: Math.ceil(ids.length / 50) }, (_, i) => ids.slice(i * 50, i * 50 + 50));
   await Promise.all(
     batches.map(async (batch) => {
       try {
         const data = await getJson(
-          `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims&ids=${batch.join("|")}`
+          `https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=claims|sitelinks&sitefilter=idwiki&ids=${batch.join("|")}`
         );
         for (const [id, entity] of Object.entries<any>(data.entities ?? {})) {
           const file = entity.claims?.P18?.[0]?.mainsnak?.datavalue?.value;
           if (file) photos.set(id, commonsPhoto(file));
+          const article = entity.sitelinks?.idwiki?.title;
+          if (article) articles.set(id, article);
         }
       } catch {
         // Kartu tetap tampil dengan ikon pengganti.
       }
     })
   );
-  return photos;
+  return { photos, articles };
 }
 
 export async function fetchOsmRecords(): Promise<PlaceRecord[]> {
   const records = parseElements(await queryOverpass());
   const ids = records.map((r) => r.wikidata).filter((id): id is string => /^Q\d+$/.test(id ?? ""));
-  const photos = await wikidataPhotos(Array.from(new Set(ids)));
+  const { photos, articles } = await wikidataDetails(Array.from(new Set(ids)));
   return records.map(({ wikidata, ...record }) => {
     const photo = wikidata && photos.get(wikidata);
-    return photo ? { ...record, foto: Array.from(new Set([photo, ...(record.foto ?? [])])) } : record;
+    return {
+      ...record,
+      wikipedia: (wikidata && articles.get(wikidata)) || record.wikipedia,
+      foto: Array.from(new Set([...(photo ? [photo] : []), ...(record.foto ?? [])])),
+    };
   });
 }
