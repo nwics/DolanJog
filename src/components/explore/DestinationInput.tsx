@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { MapPin, Search, X } from "lucide-react";
-import { ALL_AREAS, PLACES } from "../../data/places";
+import { usePlaces } from "../../context/PlacesContext";
 
 interface Props {
   value: string;
@@ -11,19 +11,20 @@ interface Props {
 /** Combobox: ketik untuk menyaring, panah untuk memilih saran. */
 export function DestinationInput({ value, onChange, bordered }: Props) {
   const id = useId();
+  const { areas, places } = usePlaces();
   const [open, setOpen] = useState(false);
   const [cursor, setCursor] = useState(-1);
 
   const options = useMemo(() => {
     const term = value.trim().toLowerCase();
-    if (!term) return ALL_AREAS.map((name) => ({ name, hint: "Wilayah" }));
+    if (!term) return areas.map((name) => ({ name, hint: "Wilayah" }));
     return [
-      ...ALL_AREAS.map((name) => ({ name, hint: "Wilayah" })),
-      ...PLACES.map((p) => ({ name: p.name, hint: p.area })),
+      ...areas.map((name) => ({ name, hint: "Wilayah" })),
+      ...places.map((p) => ({ name: p.name, hint: p.area })),
     ]
       .filter((o) => o.name.toLowerCase().includes(term) && o.name.toLowerCase() !== term)
       .slice(0, 6);
-  }, [value]);
+  }, [value, areas, places]);
 
   const pick = (name: string) => {
     onChange(name);

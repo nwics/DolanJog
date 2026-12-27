@@ -71,7 +71,9 @@ export function scorePlace(
     });
   }
 
-  if (prefs.budget !== null) {
+  if (prefs.budget !== null && place.priceMax === null) {
+    parts.push({ key: "budget", label: "Budget", reason: "Biaya masuk belum diketahui", value: 0.5, weight: 20 });
+  } else if (prefs.budget !== null && place.priceMax !== null) {
     const within = place.priceMax <= prefs.budget;
     parts.push({
       key: "budget",
@@ -99,8 +101,8 @@ export function scorePlace(
   parts.push({
     key: "rating",
     label: "Rating",
-    reason: `Rating ${formatRating(place.rating)}`,
-    value: clamp((place.rating - 3.5) / 1.4),
+    reason: place.rating === null ? "Belum ada rating" : `Rating ${formatRating(place.rating)}`,
+    value: place.rating === null ? 0.5 : clamp((place.rating - 3.5) / 1.4),
     weight: 10,
   });
 

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ALL_AREAS, ALL_FACILITIES } from "../../data/places";
+import { usePlaces } from "../../context/PlacesContext";
 import { EMPTY_FILTERS } from "../../lib/filters";
 import type { Filters } from "../../types/place";
 import { Modal } from "../ui/Modal";
@@ -24,6 +24,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 }
 
 export function FilterDialog({ filters, countResults, onApply, onClose }: FilterDialogProps) {
+  const { areas, facilities } = usePlaces();
   const [draft, setDraft] = useState(filters);
   const patch = (change: Partial<Filters>) => setDraft((d) => ({ ...d, ...change }));
   const count = countResults(draft);
@@ -76,10 +77,10 @@ export function FilterDialog({ filters, countResults, onApply, onClose }: Filter
           {choice("Buka sekarang", draft.openNow, () => patch({ openNow: !draft.openNow }))}
         </Group>
         <Group title="Wilayah">
-          {ALL_AREAS.map((a) => choice(a, draft.areas.includes(a), () => patch({ areas: toggle(draft.areas, a) })))}
+          {areas.map((a) => choice(a, draft.areas.includes(a), () => patch({ areas: toggle(draft.areas, a) })))}
         </Group>
         <Group title="Fasilitas">
-          {ALL_FACILITIES.map((f) =>
+          {facilities.map((f) =>
             choice(f, draft.facilities.includes(f), () => patch({ facilities: toggle(draft.facilities, f) }))
           )}
         </Group>

@@ -14,8 +14,23 @@ Tanpa konfigurasi apa pun, skor dihitung di browser. Variabel berikut opsional (
 | Variabel | Kegunaan |
 | --- | --- |
 | `REACT_APP_API_URL` | Alamat backend Flask (`functions/app.py`). Bila diisi, hasil cosine similarity ikut menentukan skor. Bila server gagal, aplikasi kembali ke skor lokal. |
+| `REACT_APP_PLACES_URL` | Alamat API yang mengembalikan data tempat, pengganti `public/data/places.json`. |
+| `REACT_APP_OSM` | Isi `off` untuk mematikan tempat tambahan dari OpenStreetMap. |
 | `REACT_APP_TILE_URL` | URL tile peta. Bawaannya server umum OpenStreetMap, yang hanya cocok untuk trafik kecil. |
 | `REACT_APP_TILE_ATTRIBUTION` | Atribusi untuk tile di atas. |
+
+## Data tempat wisata
+
+Data dimuat saat aplikasi dibuka, dari dua sumber:
+
+1. `public/data/places.json`, dataset utama. Tambahkan objek baru untuk menambah tempat; kode tidak perlu diubah. Hanya empat isian yang wajib:
+
+   ```json
+   { "id": 145, "nama": "Pantai Contoh", "lat": -8.1, "lng": 110.5 }
+   ```
+
+   Isian opsional ada di `src/data/record.ts`. Harga, jam, atau rating yang kosong tampil sebagai belum diketahui.
+2. OpenStreetMap, lewat Overpass API, dengan foto dari Wikimedia Commons. Hasilnya disimpan di browser selama 7 hari. Tempat yang sudah ada di dataset utama tidak ditampilkan dua kali. Untuk memperluas wilayah, tambahkan entri di `REGIONS` pada `src/services/openStreetMap.ts`.
 
 ## Struktur
 
@@ -25,8 +40,8 @@ Tanpa konfigurasi apa pun, skor dihitung di browser. Variabel berikut opsional (
 | `src/components/explore` | Bar atas, rail kategori, kartu, peta, filter, bottom sheet |
 | `src/components/detail`, `trip`, `quiz` | Drawer destinasi, rencana perjalanan, kuis selera |
 | `src/lib` | Logika murni: skor, filter, jarak dan rute, format |
-| `src/services/recommendations.ts` | Satu-satunya pintu ke backend |
-| `src/data` | Mengubah dataset asli menjadi `Place`, plus klasifikasi vibe |
+| `src/services` | Backend rekomendasi, pemuatan data tempat, dan OpenStreetMap |
+| `src/data` | Mengubah data mentah menjadi `Place` dan menggabungkan sumber |
 | `src/data/mock/social.ts` | **Data contoh** rating dan ulasan, ganti sebelum rilis |
 
 ---

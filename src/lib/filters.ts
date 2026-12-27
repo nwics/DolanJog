@@ -19,11 +19,15 @@ export const countFilters = (f: Filters) =>
   f.areas.length +
   f.facilities.length;
 
+/** Nilai yang belum diketahui selalu di urutan belakang. */
+const ratingOf = (r: Recommendation) => r.place.rating ?? 0;
+const priceOf = (r: Recommendation) => r.place.priceMax ?? Number.MAX_SAFE_INTEGER;
+
 const COMPARE: Record<SortKey, (a: Recommendation, b: Recommendation) => number> = {
-  match: (a, b) => b.score - a.score || b.place.rating - a.place.rating,
-  rating: (a, b) => b.place.rating - a.place.rating || b.score - a.score,
+  match: (a, b) => b.score - a.score || ratingOf(b) - ratingOf(a),
+  rating: (a, b) => ratingOf(b) - ratingOf(a) || b.score - a.score,
   distance: (a, b) => a.place.distanceKm - b.place.distanceKm,
-  price: (a, b) => a.place.priceMax - b.place.priceMax || b.score - a.score,
+  price: (a, b) => priceOf(a) - priceOf(b) || b.score - a.score,
 };
 
 export function selectRecommendations(
@@ -47,10 +51,10 @@ export function selectRecommendations(
       }
       return (
         vibes.every((v) => place.vibes.includes(v)) &&
-        (filters.maxPrice === null || place.priceMax <= filters.maxPrice) &&
-        place.rating >= filters.minRating &&
+        (filters.maxPrice === null || (place.priceMax !== null && place.priceMax <= filters.maxPrice)) &&
+        (place.rating ?? 0) >= filters.minRating &&
         (filters.maxDistance === null || place.distanceKm <= filters.maxDistance) &&
-        (!filters.openNow || isOpenAt(place.hours, now)) &&
+        (!filters.openNow || (place.hours !== null && isOpenAt(place.hours, now))) &&
         (!filters.areas.length || filters.areas.includes(place.area)) &&
         filters.facilities.every((f) => place.facilities.includes(f))
       );

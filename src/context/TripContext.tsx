@@ -13,7 +13,7 @@ interface TripContextValue extends TripState {
   /** Memindahkan tempat bila sudah ada di hari lain. */
   addToDay: (id: number, day: number) => void;
   removeFromPlan: (id: number) => void;
-  moveStop: (day: number, index: number, delta: -1 | 1) => void;
+  swapStops: (day: number, a: number, b: number) => void;
   setDayOrder: (day: number, order: number[]) => void;
   addDay: () => void;
   removeDay: (day: number) => void;
@@ -61,14 +61,8 @@ export function TripProvider({ children }: { children: ReactNode }) {
         })),
       removeFromPlan: (id) =>
         setTrip((t) => ({ ...t, days: t.days.map((ids) => ids.filter((x) => x !== id)) })),
-      moveStop: (day, index, delta) =>
-        updateDay(day, (ids) => {
-          const target = index + delta;
-          if (target < 0 || target >= ids.length) return ids;
-          const next = [...ids];
-          [next[index], next[target]] = [next[target], next[index]];
-          return next;
-        }),
+      swapStops: (day, a, b) =>
+        updateDay(day, (ids) => ids.map((id) => (id === a ? b : id === b ? a : id))),
       setDayOrder: (day, order) => updateDay(day, () => order),
       addDay: () =>
         setTrip((t) => (t.days.length < MAX_DAYS ? { ...t, days: [...t.days, []] } : t)),

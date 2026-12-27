@@ -1,17 +1,15 @@
-import { PLACES } from "../data/places";
 import { VIBE_LABEL } from "../data/labels";
-import { scorePlace } from "../lib/scoring";
-import type { Preferences, Recommendation } from "../types/place";
+import type { Preferences } from "../types/place";
 
-export interface RecommendationResult {
-  items: Recommendation[];
-  /** "model" bila skor memakai hasil backend Flask */
+export interface ModelResult {
+  /** Place_ID ke kemiripan 0 sampai 1; `null` bila skor dihitung lokal saja */
+  similarity: Map<number, number> | null;
+  /** "fallback" berarti backend dikonfigurasi tetapi gagal menjawab */
   source: "local" | "model" | "fallback";
 }
 
 /** Alamat backend Flask, misalnya http://localhost:5000. Opsional. */
 const API_URL = process.env.REACT_APP_API_URL?.replace(/\/$/, "");
-const LOCAL_DELAY = 450;
 const TIMEOUT = 12_000;
 
 interface ApiRow {
@@ -41,27 +39,16 @@ async function fetchSimilarity(prefs: Preferences, signal: AbortSignal) {
   return new Map(rows.map((r) => [r.Place_ID, r.Cosine_Similarity / max]));
 }
 
-export async function getRecommendations(
-  prefs: Preferences,
-  signal: AbortSignal
-): Promise<RecommendationResult> {
-  if (!API_URL) {
-    await new Promise((resolve) => setTimeout(resolve, LOCAL_DELAY));
-    return { items: PLACES.map((p) => scorePlace(p, prefs)), source: "local" };
-  }
-
+export async function askModel(prefs: Preferences, signal: AbortSignal): Promise<ModelResult> {
+  if (!API_URL) return { similarity: null, source: "local" };
   const request = new AbortController();
   const abort = () => request.abort();
   signal.addEventListener("abort", abort);
   const timer = setTimeout(abort, TIMEOUT);
   try {
-    const similarity = await fetchSimilarity(prefs, request.signal);
-    return {
-      items: PLACES.map((p) => scorePlace(p, prefs, similarity.get(p.id) ?? 0)),
-      source: "model",
-    };
+    return { similarity: await fetchSimilarity(prefs, request.signal), source: "model" };
   } catch {
-    return { items: PLACES.map((p) => scorePlace(p, prefs)), source: "fallback" };
+    return { similarity: null, source: "fallback" };
   } finally {
     clearTimeout(timer);
     signal.removeEventListener("abort", abort);

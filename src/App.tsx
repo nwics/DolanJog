@@ -1,9 +1,11 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import { PlacesProvider } from "./context/PlacesContext";
 import { TripProvider } from "./context/TripContext";
 import ExplorePage from "./pages/ExplorePage";
 
 export default function App() {
   return (
+    <PlacesProvider>
     <TripProvider>
       <Routes>
         {/* Satu layout untuk kedua rute, jadi daftar dan peta tidak dimuat ulang
@@ -16,5 +18,6 @@ export default function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </TripProvider>
+    </PlacesProvider>
   );
 }

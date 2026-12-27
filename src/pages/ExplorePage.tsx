@@ -9,16 +9,15 @@ import { RecommendationBanner } from "../components/explore/RecommendationBanner
 import { TopBar } from "../components/explore/TopBar";
 import { VibeRail } from "../components/explore/VibeRail";
 import { PreferenceQuiz } from "../components/quiz/PreferenceQuiz";
-import { toPlaces, TripPanel } from "../components/trip/TripPanel";
+import { TripPanel } from "../components/trip/TripPanel";
+import { usePlaces } from "../context/PlacesContext";
 import { useTrip } from "../context/TripContext";
-import { SOCIAL_IS_MOCK } from "../data/mock/social";
-import { getPlace } from "../data/places";
 import { useIsDesktop } from "../hooks/useMediaQuery";
 import { useRecommendations } from "../hooks/useRecommendations";
 import { useStoredState } from "../hooks/useStoredState";
 import { countFilters, EMPTY_FILTERS, selectRecommendations } from "../lib/filters";
 import { scorePlace } from "../lib/scoring";
-import type { Filters, Preferences, Recommendation, SortKey, Vibe } from "../types/place";
+import type { Filters, Place, Preferences, Recommendation, SortKey, Vibe } from "../types/place";
 
 const DEFAULT_PREFS: Preferences = {
   days: 3,
@@ -50,6 +49,7 @@ export default function ExplorePage() {
   const [params, setParams] = useSearchParams();
   const isDesktop = useIsDesktop();
   const { days, ensureDays } = useTrip();
+  const { getPlace, status, extraStatus, retry } = usePlaces();
 
   const [prefs, setPrefs] = useStoredState("dolanjo:prefs", DEFAULT_PREFS, isPrefs);
   const [query, setQuery] = useState("");
@@ -65,8 +65,7 @@ export default function ExplorePage() {
   const [snap, setSnap] = useState<Snap>("half");
   const listTop = useRef<HTMLDivElement>(null);
 
-  const { result, loading } = useRecommendations(prefs);
-  const items = result?.items ?? NO_RECS;
+  const { items, source, loading } = useRecommendations(prefs);
   const quizOpen = params.has("quiz");
 
   const results = useMemo(
@@ -77,7 +76,8 @@ export default function ExplorePage() {
     selectRecommendations(items, { query, vibes, filters: draft, sort }).length;
 
   const day = Math.min(activeDay, days.length - 1);
-  const route = useMemo(() => (tripOpen ? toPlaces(days[day]) : null), [tripOpen, days, day]);
+  const route = useMemo(() => (tripOpen ? days[day].map(getPlace).filter((p): p is Place => Boolean(p)) : null),
+    [tripOpen, days, day, getPlace]);
 
   const findRec = (id: number) => {
     const known = items.find((r) => r.place.id === id);
@@ -139,7 +139,7 @@ export default function ExplorePage() {
 
   const list = (
     <div ref={listTop} className="px-4 pb-10 pt-4 lg:px-6 lg:pt-5">
-      <RecommendationBanner prefs={prefs} source={result?.source} onEdit={openQuiz} />
+      <RecommendationBanner prefs={prefs} source={source} onEdit={openQuiz} />
       <div className="mb-4 mt-4 flex items-center justify-between gap-4 lg:mt-5">
         <h1 className="sr-only text-lg lg:not-sr-only font-semibold tabular-nums" aria-live="polite">
           {countLabel}
@@ -155,6 +155,26 @@ export default function ExplorePage() {
         </label>
       </div>
 
+      {!loading && status !== "error" && extraStatus !== "ready" && (
+        <p role="status" className="-mt-1 mb-4 text-sm text-ink-muted">
+          {extraStatus === "loading" ? (
+            "Mencari tempat lain dari OpenStreetMap…"
+          ) : (
+            <>
+              Tempat tambahan dari OpenStreetMap gagal dimuat.{" "}
+              <button type="button" className="link" onClick={retry}>Coba lagi</button>
+            </>
+          )}
+        </p>
+      )}
+      {status === "error" && (
+        <div role="alert" className="mb-6 rounded-2xl border border-line-strong p-5">
+          <p className="font-semibold">Data tempat wisata utama gagal dimuat</p>
+          <p className="mt-1 text-sm text-ink-muted">Periksa koneksi internetmu, lalu coba lagi.</p>
+          <button type="button" className="btn btn-quiet mt-3" onClick={retry}>Coba lagi</button>
+        </div>
+      )}
+
       <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,232px),1fr))] gap-x-5 gap-y-8" aria-busy={loading}>
         {loading
           ? Array.from({ length: 9 }, (_, i) => <CardSkeleton key={i} />)
@@ -163,7 +183,7 @@ export default function ExplorePage() {
             ))}
       </div>
 
-      {!loading && !results.length && (
+      {!loading && items.length > 0 && !results.length && (
         <div className="py-12 text-center">
           <h2 className="font-display text-2xl font-medium">Belum ada yang cocok</h2>
           <p className="mx-auto mt-2 max-w-[44ch] text-ink-muted">Kombinasi pencarian dan filter ini terlalu sempit. Coba lepas salah satunya.</p>
@@ -180,7 +200,8 @@ export default function ExplorePage() {
       {!loading && results.length > 0 && (
         <p className="mt-8 text-sm text-ink-muted">
           Jarak dan waktu tempuh adalah perkiraan dari Titik Nol Kilometer.
-          {SOCIAL_IS_MOCK && " Rating dan ulasan masih data contoh."}
+          {results.some((r) => r.place.socialIsMock) && " Rating dan ulasan masih data contoh."}
+          {results.some((r) => r.place.origin === "osm") && " Sebagian tempat berasal dari kontributor OpenStreetMap."}
         </p>
       )}
     </div>

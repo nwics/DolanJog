@@ -1,10 +1,10 @@
 import { budgetLabel, COMPANION_LABEL, VIBE_LABEL } from "../../data/labels";
-import type { RecommendationResult } from "../../services/recommendations";
+import type { ModelResult } from "../../services/recommendations";
 import type { Preferences } from "../../types/place";
 
 interface Props {
   prefs: Preferences;
-  source?: RecommendationResult["source"];
+  source?: ModelResult["source"];
   onEdit: () => void;
 }
 

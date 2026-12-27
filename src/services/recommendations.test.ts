@@ -9,7 +9,7 @@ async function load(fetchMock: jest.Mock) {
   jest.resetModules();
   process.env.REACT_APP_API_URL = "http://api.test/";
   global.fetch = fetchMock;
-  return (await import("./recommendations")).getRecommendations;
+  return (await import("./recommendations")).askModel;
 }
 
 afterEach(() => {
@@ -30,15 +30,13 @@ test("skor memakai hasil model saat backend menjawab", async () => {
     harga: 50000, waktu: "09:00", kategori: ["Alam"], deskripsi: "pantai",
   });
   expect(result.source).toBe("model");
-  const model = (id: number) =>
-    result.items.find((r) => r.place.id === id)?.parts.find((p) => p.key === "model")?.value;
-  expect(model(88)).toBe(1);
-  expect(model(73)).toBeCloseTo(0.5);
+  expect(result.similarity?.get(88)).toBe(1);
+  expect(result.similarity?.get(73)).toBeCloseTo(0.5);
 });
 
 test("kembali ke skor lokal saat backend gagal", async () => {
-  const getRecommendations = await load(jest.fn().mockRejectedValue(new Error("mati")));
-  const result = await getRecommendations(prefs, new AbortController().signal);
+  const askModel = await load(jest.fn().mockRejectedValue(new Error("mati")));
+  const result = await askModel(prefs, new AbortController().signal);
   expect(result.source).toBe("fallback");
-  expect(result.items).toHaveLength(144);
+  expect(result.similarity).toBeNull();
 });

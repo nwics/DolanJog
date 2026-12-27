@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { CalendarPlus, Car, Clock, ExternalLink, Hourglass, Ticket } from "lucide-react";
 import { KIND_LABEL, VIBE_LABEL } from "../../data/labels";
-import { SOCIAL_IS_MOCK } from "../../data/mock/social";
 import { useTrip } from "../../context/TripContext";
 import {
   formatHours, formatKm, formatMinutes, formatPrice, isOpenAt, nowInJogja,
@@ -63,9 +62,9 @@ function PlanControl({ id }: { id: number }) {
 
 export function PlaceDetail({ rec, onClose }: { rec: Recommendation; onClose: () => void }) {
   const { place, score, parts } = rec;
-  const open = isOpenAt(place.hours, nowInJogja());
+  const open = place.hours && isOpenAt(place.hours, nowInJogja());
   const facts = [
-    { icon: Clock, label: "Jam buka", value: formatHours(place.hours), note: open ? "Buka sekarang" : "Sedang tutup" },
+    { icon: Clock, label: "Jam buka", value: formatHours(place.hours), note: open === null ? undefined : open ? "Buka sekarang" : "Sedang tutup" },
     { icon: Hourglass, label: "Lama kunjungan", value: `±${formatMinutes(place.visitMinutes)}` },
     { icon: Ticket, label: "Biaya masuk", value: formatPrice(place), note: place.priceMax ? "per orang" : undefined },
     { icon: Car, label: "Dari pusat kota", value: `±${formatKm(place.distanceKm)}`, note: `±${formatMinutes(place.travelMinutes)} berkendara` },
@@ -129,7 +128,16 @@ export function PlaceDetail({ rec, onClose }: { rec: Recommendation; onClose: ()
         </dl>
 
         <Section title="Tentang tempat ini">
-          <p className="max-w-[65ch] whitespace-pre-line leading-relaxed">{place.description}</p>
+          {place.description ? (
+            <p className="max-w-[65ch] whitespace-pre-line leading-relaxed">{place.description}</p>
+          ) : (
+            <p className="max-w-[65ch] text-ink-muted">Belum ada deskripsi untuk tempat ini.</p>
+          )}
+          {place.origin === "osm" && (
+            <p className="mt-2 max-w-[65ch] text-sm text-ink-muted">
+              Tempat ini berasal dari OpenStreetMap, peta yang disusun sukarelawan. Pastikan jam buka dan biaya masuk sebelum berangkat.
+            </p>
+          )}
           {place.highlights.length > 0 && (
             <ul className="mt-4 max-w-[65ch] list-disc space-y-1.5 pl-5 leading-relaxed marker:text-terra">
               {place.highlights.map((h) => (
@@ -139,9 +147,11 @@ export function PlaceDetail({ rec, onClose }: { rec: Recommendation; onClose: ()
           )}
         </Section>
 
-        <Section title="Fasilitas">
-          <p className="leading-relaxed">{place.facilities.join(", ")}</p>
-        </Section>
+        {place.facilities.length > 0 && (
+          <Section title="Fasilitas">
+            <p className="leading-relaxed">{place.facilities.join(", ")}</p>
+          </Section>
+        )}
 
         <Section title="Rute dari pusat kota">
           <RouteMap place={place} />
@@ -153,7 +163,8 @@ export function PlaceDetail({ rec, onClose }: { rec: Recommendation; onClose: ()
         </Section>
 
         <Section title="Ulasan">
-          {SOCIAL_IS_MOCK && (
+          {!place.reviews.length && <p className="text-ink-muted">Belum ada ulasan.</p>}
+          {place.socialIsMock && (
             <p className="mb-4 text-sm text-ink-muted">Rating dan ulasan ini data contoh, bukan dari pengunjung sungguhan.</p>
           )}
           <ul className="space-y-5">
@@ -169,12 +180,15 @@ export function PlaceDetail({ rec, onClose }: { rec: Recommendation; onClose: ()
           </ul>
         </Section>
 
-        <p className="border-t border-line pt-4 text-sm text-ink-muted">
-          Sumber:{" "}
-          <a className="link" href={place.source.url} target="_blank" rel="noreferrer">
-            {place.source.title}
-          </a>
-        </p>
+        {place.source && (
+          <p className="border-t border-line pt-4 text-sm text-ink-muted">
+            Sumber:{" "}
+            <a className="link" href={place.source.url} target="_blank" rel="noreferrer">
+              {place.source.title}
+            </a>
+            {place.origin === "osm" && place.photos.length > 0 && ". Foto dari Wikimedia Commons, klik foto untuk melihat pembuat dan lisensinya."}
+          </p>
+        )}
       </div>
     </Modal>
   );

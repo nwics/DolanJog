@@ -1,86 +1,130 @@
-import { wisataData, type RawPlace } from "../assets/namaTempatWisata";
 import { parseHours, parsePrice } from "../lib/format";
 import { CITY_CENTER, driveMinutes, roadKm } from "../lib/geo";
-import type { Place, PriceTier } from "../types/place";
-import { COORDINATE_FIXES, kindOf, vibesOf, visitMinutesOf } from "./classification";
-import { DEAD_PHOTOS } from "./deadPhotos";
-import { mockRating, mockReviewCount, mockReviews } from "./mock/social";
+import type { Place, PlaceKind, Vibe } from "../types/place";
+import { KIND_LABEL, VIBES } from "./labels";
+import { MOCK_MAX_ID, mockRating, mockReviewCount, mockReviews, SOCIAL_IS_MOCK } from "./mock/social";
+import type { PlaceRecord } from "./record";
 
-const AREAS: [RegExp, string][] = [
-  [/bantul/i, "Bantul"],
-  [/sleman/i, "Sleman"],
-  [/gunung ?kidul/i, "Gunungkidul"],
-  [/kulon ?progo/i, "Kulon Progo"],
-  [/magelang/i, "Magelang"],
+const KIND_BY_NAME: [RegExp, PlaceKind][] = [
+  [/\b(museum|galeri|gallery|art space)\b/i, "museum"],
+  [/\b(pantai|beach)\b/i, "pantai"],
+  [/\b(desa|kampung|kampoeng)\b/i, "desa"],
+  [/\b(pasar|kuliner|resto|warung|kopi)\b/i, "kuliner"],
+  [/\b(candi|keraton|kraton|situs|makam|benteng|monumen|tugu|masjid|gereja|pura|istana)\b/i, "budaya"],
+  [/\b(goa|gua|bukit|gunung|puncak|hutan|curug|grojogan|air terjun|embung|kebun|waduk|sungai|tebing|watu)\b/i, "alam"],
 ];
+export const guessKind = (name: string): PlaceKind =>
+  KIND_BY_NAME.find(([pattern]) => pattern.test(name))?.[1] ?? "rekreasi";
 
-const FACILITIES: [RegExp, string][] = [
-  [/ibadah|masjid|mushol/i, "Tempat ibadah"],
-  [/parkir/i, "Parkir"],
-  [/restoran|makan/i, "Tempat makan"],
-  [/wifi/i, "WiFi"],
-  [/toilet|kamar mandi/i, "Toilet"],
-  [/bermain|anak/i, "Area bermain anak"],
-  [/pemandu/i, "Pemandu wisata"],
-  [/foto/i, "Spot foto"],
-  [/informm?asi/i, "Papan informasi"],
-  [/cenderamata|souvenir/i, "Toko suvenir"],
-];
+const VIBES_BY_KIND: Record<PlaceKind, Vibe[]> = {
+  pantai: ["alam"],
+  alam: ["alam"],
+  budaya: ["budaya"],
+  museum: ["budaya"],
+  rekreasi: ["keluarga"],
+  desa: ["budaya"],
+  kuliner: ["kuliner"],
+};
 
-const areaOf = (address: string) =>
-  AREAS.find(([pattern]) => pattern.test(address))?.[1] ?? "Kota Yogyakarta";
+const VISIT_BY_KIND: Record<PlaceKind, number> = {
+  pantai: 150,
+  alam: 120,
+  budaya: 75,
+  museum: 90,
+  rekreasi: 180,
+  desa: 120,
+  kuliner: 60,
+};
 
-const facilityOf = (name: string) =>
-  FACILITIES.find(([pattern]) => pattern.test(name))?.[1] ?? name;
+/** Tempat dengan biaya masuk sampai sekian otomatis mendapat vibe Budget. */
+const BUDGET_LIMIT = 10_000;
 
-function coordinatesOf(raw: RawPlace) {
-  const fix = COORDINATE_FIXES[raw.id];
-  if (fix) return { lat: fix[0], lng: fix[1] };
-  const lng = Number(raw.lokasi.match(/!2d(-?[\d.]+)/)?.[1] ?? CITY_CENTER.lng);
-  const lat = Number(raw.lokasi.match(/!3d(-?[\d.]+)/)?.[1] ?? CITY_CENTER.lat);
-  return { lat, lng };
-}
+const isRecord = (v: unknown): v is PlaceRecord => {
+  const r = v as PlaceRecord | null;
+  return (
+    !!r && Number.isSafeInteger(r.id) && typeof r.nama === "string" && !!r.nama.trim() &&
+    Number.isFinite(r.lat) && Number.isFinite(r.lng)
+  );
+};
 
-const tierOf = (price: number): PriceTier =>
-  price === 0 ? 0 : price <= 10_000 ? 1 : price <= 50_000 ? 2 : 3;
-
-function toPlace(raw: RawPlace): Place {
-  const position = coordinatesOf(raw);
-  const [priceMin, priceMax] = parsePrice(raw.harga);
+export function toPlace(record: PlaceRecord, origin: Place["origin"]): Place {
+  const name = record.nama.trim();
+  const position = { lat: record.lat, lng: record.lng };
+  const kind = record.jenis && record.jenis in KIND_LABEL ? record.jenis : guessKind(name);
+  const price = parsePrice(record.harga);
   const distanceKm = roadKm(CITY_CENTER, position);
-  const dead = DEAD_PHOTOS[raw.id] ?? [];
-  const kind = kindOf(raw.id);
+  const vibes = new Set((record.vibes ?? VIBES_BY_KIND[kind]).filter((v) => VIBES.includes(v)));
+  if (price && price[1] <= BUDGET_LIMIT) vibes.add("budget");
+  // Nilai contoh hanya untuk dataset awal, tidak pernah untuk tempat baru.
+  const mock =
+    SOCIAL_IS_MOCK && origin === "dataset" && record.id <= MOCK_MAX_ID && record.rating === undefined;
   return {
-    id: raw.id,
-    name: raw.nama.trim(),
+    id: record.id,
+    origin,
+    name,
     kind,
-    area: areaOf(raw["detail lokasi"]),
-    address: raw["detail lokasi"].trim(),
+    area: record.wilayah || "Yogyakarta",
+    address: record.alamat ?? "",
     ...position,
-    vibes: vibesOf(raw.id, priceMax),
-    priceMin,
-    priceMax,
-    priceTier: tierOf(priceMax),
-    hours: parseHours(raw.jam),
-    visitMinutes: visitMinutesOf(raw.id),
+    vibes: Array.from(vibes),
+    priceMin: price ? price[0] : null,
+    priceMax: price ? price[1] : null,
+    hours: parseHours(record.jam),
+    visitMinutes: record.durasi ?? VISIT_BY_KIND[kind],
     distanceKm,
     travelMinutes: driveMinutes(distanceKm),
-    photos: raw.foto.filter((_, i) => !dead.includes(i)),
-    facilities: Array.from(new Set(raw.fasilitas.map((f) => facilityOf(f.nama)))),
-    description: raw.deskripsi.trim(),
-    highlights: (raw.aktivitas ?? []).map((a) => a.nama.trim()).filter(Boolean),
-    source: { title: raw.web.title, url: raw.web.link },
-    rating: mockRating(raw.id),
-    reviewCount: mockReviewCount(raw.id),
-    reviews: mockReviews(kind),
+    photos: record.foto ?? [],
+    facilities: record.fasilitas ?? [],
+    description: record.deskripsi ?? "",
+    highlights: record.sorotan ?? [],
+    source: record.sumber ? { title: record.sumber.judul, url: record.sumber.url } : null,
+    rating: mock ? mockRating(record.id) : record.rating ?? null,
+    reviewCount: mock ? mockReviewCount(record.id) : record.jumlahUlasan ?? null,
+    reviews: mock ? mockReviews(kind) : [],
+    socialIsMock: mock,
   };
 }
 
-export const PLACES: Place[] = wisataData.map(toPlace);
+/** Satu entri rusak dilewati, tidak menggagalkan seluruh daftar. */
+export function toPlaces(data: unknown, origin: Place["origin"]): Place[] {
+  if (!Array.isArray(data)) throw new Error("Data tempat harus berupa array");
+  const seen = new Set<number>();
+  return data
+    .filter(isRecord)
+    .filter((r) => !seen.has(r.id) && seen.add(r.id))
+    .map((r) => toPlace(r, origin));
+}
 
-const byId = new Map(PLACES.map((p) => [p.id, p]));
-export const getPlace = (id: number) => byId.get(id);
+const GENERIC = new Set(
+  "wisata tempat kawasan objek obyek desa kampung jogja jogjakarta yogya yogyakarta kota di dan the of taman puncak bukit".split(" ")
+);
+function nameKey(name: string) {
+  const all = name
+    .toLowerCase()
+    .replace(/\bgoa\b/g, "gua")
+    .replace(/\bkraton\b/g, "keraton")
+    .replace(/\btemple\b/g, "candi")
+    .replace(/\bbeach\b/g, "pantai")
+    .match(/[a-z0-9]+/g) ?? [];
+  const specific = all.filter((w) => !GENERIC.has(w));
+  return new Set(specific.length ? specific : all);
+}
 
-const unique = (values: string[]) => Array.from(new Set(values)).sort();
-export const ALL_AREAS = unique(PLACES.map((p) => p.area));
-export const ALL_FACILITIES = FACILITIES.map(([, label]) => label);
+/** Nama yang satu termuat dalam yang lain, dan letaknya berdekatan. */
+export function isSamePlace(a: Place, b: Place) {
+  if (Math.abs(a.lat - b.lat) > 0.03 || Math.abs(a.lng - b.lng) > 0.03) return false;
+  const [short, long] = [nameKey(a.name), nameKey(b.name)].sort((x, y) => x.size - y.size);
+  return Array.from(short).every((w) => long.has(w));
+}
+
+/** Dataset sendiri selalu menang atas tempat yang sama dari sumber lain. */
+export function mergePlaces(base: Place[], extra: Place[]) {
+  const merged = [...base];
+  const ids = new Set(base.map((p) => p.id));
+  for (const place of extra) {
+    if (ids.has(place.id) || merged.some((p) => isSamePlace(p, place))) continue;
+    ids.add(place.id);
+    merged.push(place);
+  }
+  return merged;
+}

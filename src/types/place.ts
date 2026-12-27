@@ -16,9 +16,6 @@ export type PlaceKind =
   | "desa"
   | "kuliner";
 
-/** 0 gratis, 1 sampai Rp10rb, 2 sampai Rp50rb, 3 di atas Rp50rb */
-export type PriceTier = 0 | 1 | 2 | 3;
-
 export interface OpeningHours {
   /** Menit sejak tengah malam. `close` selalu lebih besar dari `open`. */
   open: number;
@@ -34,6 +31,7 @@ export interface Review {
 
 export interface Place {
   id: number;
+  origin: "dataset" | "osm";
   name: string;
   kind: PlaceKind;
   area: string;
@@ -41,10 +39,10 @@ export interface Place {
   lat: number;
   lng: number;
   vibes: Vibe[];
-  priceMin: number;
-  priceMax: number;
-  priceTier: PriceTier;
-  hours: OpeningHours;
+  /** `null` berarti belum diketahui, berbeda dari 0 yang berarti gratis */
+  priceMin: number | null;
+  priceMax: number | null;
+  hours: OpeningHours | null;
   visitMinutes: number;
   distanceKm: number;
   travelMinutes: number;
@@ -52,11 +50,12 @@ export interface Place {
   facilities: string[];
   description: string;
   highlights: string[];
-  source: { title: string; url: string };
-  /** Data contoh, lihat data/mock/social.ts */
-  rating: number;
-  reviewCount: number;
+  source: { title: string; url: string } | null;
+  rating: number | null;
+  reviewCount: number | null;
   reviews: Review[];
+  /** Rating dan ulasan berasal dari data/mock/social.ts */
+  socialIsMock: boolean;
 }
 
 export type Companion = "solo" | "pasangan" | "keluarga" | "teman";

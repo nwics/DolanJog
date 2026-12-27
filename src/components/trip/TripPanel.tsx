@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowDown, ArrowUp, Car, ChevronDown, Copy, Download, ExternalLink, Heart, Plus, Route, Trash2, X,
 } from "lucide-react";
-import { getPlace } from "../../data/places";
+import { usePlaces } from "../../context/PlacesContext";
 import { MAX_DAYS, useTrip } from "../../context/TripContext";
 import { usePhotos } from "../../hooks/usePhotos";
 import { formatKm, formatMinutes, formatPrice } from "../../lib/format";
@@ -11,9 +11,6 @@ import { CITY_CENTER, driveMinutes, googleMapsRoute, optimizeRoute, roadKm, rout
 import { dayDate, daySummary, itineraryText } from "../../lib/itinerary";
 import type { Place } from "../../types/place";
 import { NoPhoto } from "../ui/KindIcon";
-
-export const toPlaces = (ids: number[]) =>
-  ids.map(getPlace).filter((p): p is Place => Boolean(p));
 
 function Thumb({ place }: { place: Place }) {
   const { photos, onError } = usePhotos(place);
@@ -38,6 +35,8 @@ interface TripPanelProps {
 
 export function TripPanel({ startDate, activeDay, onActiveDay, onHover, onClose }: TripPanelProps) {
   const trip = useTrip();
+  const { getPlace } = usePlaces();
+  const toPlaces = (ids: number[]) => ids.map(getPlace).filter((p): p is Place => Boolean(p));
   const [message, setMessage] = useState("");
   const days = trip.days.map(toPlaces);
   const unplanned = toPlaces(trip.saved).filter((p) => trip.dayOf(p.id) < 0);
@@ -48,7 +47,10 @@ export function TripPanel({ startDate, activeDay, onActiveDay, onHover, onClose 
     const next = optimizeRoute(CITY_CENTER, stops);
     const gain = routeKm(CITY_CENTER, stops) - routeKm(CITY_CENTER, next);
     if (gain > 0.05) {
-      trip.setDayOrder(day, next.map((p) => p.id));
+      const order = next.map((p) => p.id);
+      // Tempat yang datanya belum termuat tidak boleh ikut hilang dari rencana.
+      const pending = trip.days[day].filter((id) => !order.includes(id));
+      trip.setDayOrder(day, [...order, ...pending]);
       setMessage(`Rute Hari ${day + 1} jadi ±${formatKm(gain)} lebih pendek.`);
     } else {
       setMessage(`Urutan Hari ${day + 1} sudah yang terpendek.`);
@@ -138,10 +140,10 @@ export function TripPanel({ startDate, activeDay, onActiveDay, onHover, onClose 
                               <p className="text-sm tabular-nums text-ink-muted">±{formatMinutes(place.visitMinutes)}, {formatPrice(place)}</p>
                             </div>
                             <div className="flex">
-                              <button type="button" className="icon-btn !w-8 sm:!w-10" disabled={i === 0} aria-label={`Naikkan ${place.name}`} onClick={() => trip.moveStop(day, i, -1)}>
+                              <button type="button" className="icon-btn !w-8 sm:!w-10" disabled={i === 0} aria-label={`Naikkan ${place.name}`} onClick={() => trip.swapStops(day, place.id, stops[i - 1].id)}>
                                 <ArrowUp size={16} aria-hidden />
                               </button>
-                              <button type="button" className="icon-btn !w-8 sm:!w-10" disabled={i === stops.length - 1} aria-label={`Turunkan ${place.name}`} onClick={() => trip.moveStop(day, i, 1)}>
+                              <button type="button" className="icon-btn !w-8 sm:!w-10" disabled={i === stops.length - 1} aria-label={`Turunkan ${place.name}`} onClick={() => trip.swapStops(day, place.id, stops[i + 1].id)}>
                                 <ArrowDown size={16} aria-hidden />
                               </button>
                               <button type="button" className="icon-btn !w-8 sm:!w-10" aria-label={`Hapus ${place.name} dari Hari ${day + 1}`} onClick={() => trip.removeFromPlan(place.id)}>

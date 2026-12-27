@@ -8,6 +8,9 @@ import type { PlaceKind, Review } from "../../types/place";
  */
 export const SOCIAL_IS_MOCK = true;
 
+/** Hanya dataset awal (id 1 sampai 144) yang diberi nilai contoh. */
+export const MOCK_MAX_ID = 144;
+
 function seeded(id: number, salt: number) {
   let t = (id * 2654435761 + salt * 40503) >>> 0;
   t = Math.imul(t ^ (t >>> 15), t | 1);
