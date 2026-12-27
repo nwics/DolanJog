@@ -38,7 +38,7 @@ Data dimuat saat aplikasi dibuka, dari dua sumber:
 - **Top 10** (`src/services/popularity.ts`) mengurutkan tempat menurut kunjungan artikel Wikipedia berbahasa Indonesia selama 7 hari terakhir. Ini ukuran minat, bukan jumlah pengunjung. Isi `wikipedia` dengan judul artikel di `places.json` supaya sebuah tempat ikut diperingkat. Disimpan 12 jam.
 - **Lagi hits** (`src/services/trending.ts`) membaca `public/data/trending.json`: kafe, tempat makan, dan spot foto yang masuk daftar rekomendasi media. Urutannya dari jumlah media yang memuatnya, dengan bobot artikel yang berkurang separuh tiap 60 hari; artikel di atas satu tahun tidak dihitung. Ini bukan jumlah unggahan Instagram atau TikTok, karena keduanya tidak membuka data itu.
 
-  Berkasnya **tidak memperbarui diri**. Jalankan `npm run update:trending` (misalnya seminggu sekali), periksa hasilnya, lalu deploy ulang. Kanal dan artikel yang dibaca diatur di awal `scripts/update-trending.mjs`.
+  Berkasnya diperbarui otomatis setiap Senin dini hari oleh GitHub Actions (`.github/workflows/update-trending.yml`), yang meng-commit hasilnya ke branch utama. Bila sumbernya gagal dibaca, data lama dibiarkan. Untuk memperbarui sekarang juga, tekan "Run workflow" di tab Actions atau jalankan `npm run update:trending`. Kanal dan artikel yang dibaca diatur di awal `scripts/update-trending.mjs`.
 - **Event** (`src/services/events.ts`) dibaca dari situs resmi Visiting Jogja. Tanggal diambil dari judul, misalnya "(6-8 November 2026)"; post tanpa tanggal dilewati. Disimpan 3 jam.
 
 ## Struktur

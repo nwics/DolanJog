@@ -193,6 +193,8 @@ async function main() {
 
   const pages = await Promise.allSettled(LISTINGS.map(async (url) => findArticles(await get(url), url)));
   pages.forEach((p, i) => p.status === "rejected" && console.warn("Kanal gagal:", LISTINGS[i], p.reason.message));
+  // Berjalan terjadwal tanpa diawasi: gagal lebih baik daripada menandai data lama sebagai baru.
+  if (!pages.some((p) => p.value?.length)) throw new Error("Tidak ada kanal yang terbaca; berkas lama dibiarkan.");
   const known = new Set(previous.articles.map((a) => a.url));
   const urls = [...new Set([...EXTRA, ...Object.keys(SINGLES), ...pages.flatMap((p) => p.value ?? [])])].filter((u) => !known.has(u)).slice(0, MAX_NEW_ARTICLES);
 
@@ -245,6 +247,8 @@ async function main() {
     ...(locations[key]?.lat ? locations[key] : {}),
     mentions: from.map((a) => articles.indexOf(a)),
   }));
+  const before = previous.places?.length ?? 0;
+  if (places.length < before / 2) throw new Error(`Hasil menyusut dari ${before} ke ${places.length} tempat; berkas lama dibiarkan.`);
   await writeFile(OUTPUT, JSON.stringify({ updatedAt: today, places, articles, locations }, null, 1) + "\n");
   console.log(`${places.length} tempat dari ${articles.length} artikel, ${places.filter((p) => p.lat).length} punya koordinat.`);
 }

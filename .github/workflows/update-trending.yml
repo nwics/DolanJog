@@ -1,0 +1,38 @@
+name: Perbarui tempat hits
+
+on:
+  schedule:
+    # Setiap Senin sekitar pukul 03.17 WIB (Minggu 20.17 UTC)
+    - cron: "17 20 * * 0"
+  # Tombol "Run workflow" di tab Actions
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-trending
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Skrip hanya memakai modul bawaan Node, jadi npm install tidak perlu.
+      - run: node scripts/update-trending.mjs
+      - name: Simpan bila ada perubahan
+        run: |
+          git add public/data/trending.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Perbarui data tempat hits"
+          git pull --rebase
+          git push
