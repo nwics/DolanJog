@@ -1,3 +1,36 @@
+# DolanJo
+
+Rekomendasi tempat wisata Yogyakarta: daftar dan peta berdampingan, skor kecocokan yang bisa dijelaskan, dan penyusun rencana per hari.
+
+## Menjalankan
+
+```
+npm install
+npm start
+```
+
+Tanpa konfigurasi apa pun, skor dihitung di browser. Variabel berikut opsional (tulis di `.env.local`):
+
+| Variabel | Kegunaan |
+| --- | --- |
+| `REACT_APP_API_URL` | Alamat backend Flask (`functions/app.py`). Bila diisi, hasil cosine similarity ikut menentukan skor. Bila server gagal, aplikasi kembali ke skor lokal. |
+| `REACT_APP_TILE_URL` | URL tile peta. Bawaannya server umum OpenStreetMap, yang hanya cocok untuk trafik kecil. |
+| `REACT_APP_TILE_ATTRIBUTION` | Atribusi untuk tile di atas. |
+
+## Struktur
+
+| Folder | Isi |
+| --- | --- |
+| `src/pages/ExplorePage.tsx` | Menyatukan state pencarian, peta, detail, dan rencana |
+| `src/components/explore` | Bar atas, rail kategori, kartu, peta, filter, bottom sheet |
+| `src/components/detail`, `trip`, `quiz` | Drawer destinasi, rencana perjalanan, kuis selera |
+| `src/lib` | Logika murni: skor, filter, jarak dan rute, format |
+| `src/services/recommendations.ts` | Satu-satunya pintu ke backend |
+| `src/data` | Mengubah dataset asli menjadi `Place`, plus klasifikasi vibe |
+| `src/data/mock/social.ts` | **Data contoh** rating dan ulasan, ganti sebelum rilis |
+
+---
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).

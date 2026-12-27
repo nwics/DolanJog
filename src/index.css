@@ -1,483 +1,150 @@
-.slider {
-  @apply appearance-none w-full h-[15px] rounded-md bg-gray-400 outline-none opacity-70 transition-opacity duration-200
-}
-  
-.slider:hover {
-  @apply opacity-100;
-}
-  
-.slider::-webkit-slider-thumb {
-  @apply appearance-none w-6 h-6 rounded-full bg-blue-100 cursor-pointer outline-black;
-}
-.slider::-moz-range-thumb {
-  @apply w-6 h-6 rounded-full bg-blue-100 cursor-pointer outline-black;
-}
-.outline-black {
-  outline: 10px solid #000;
-}
-.detail-jpg {
-  width: 450px;
-  height: 300px;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-ocean;
+  }
+  ::selection {
+    @apply bg-ocean text-white;
+  }
 }
 
-/* search bar */
-.search-result {
-  padding: 10px 20px;
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[15px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-ocean text-white hover:bg-ocean-dark;
+  }
+  .btn-quiet {
+    @apply border border-line-strong bg-paper text-ink hover:border-ink;
+  }
+  .icon-btn {
+    @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-paper-sunk disabled:opacity-30 disabled:hover:bg-transparent;
+  }
+  .chip {
+    @apply inline-flex min-h-[40px] shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-line-strong bg-paper px-4 text-sm font-medium transition-colors hover:border-ink aria-pressed:border-ocean aria-pressed:bg-ocean aria-pressed:text-white;
+  }
+  .field {
+    @apply min-h-[44px] w-full rounded-xl border border-line-strong bg-paper px-4 text-base placeholder:text-ink-muted;
+  }
+  .link {
+    @apply font-semibold text-ocean underline decoration-ocean/30 underline-offset-4 hover:decoration-ocean;
+  }
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-paper-sunk;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
 
+/* Dialog: tengah layar di desktop, sheet dari bawah di ponsel. */
+dialog.sheet {
+  @apply fixed inset-x-0 bottom-0 top-auto m-0 flex max-h-[92dvh] w-full max-w-none flex-col overflow-hidden rounded-t-3xl border-0 bg-paper p-0 text-ink shadow-float;
 }
-.search-result:hover {
-  background-color: #efefef;
-}
-.results-list {
-  position: absolute;
-  top: 100%;
-  width: 100%;
-  background-color: white;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0px 0px 8px #ddd;
-  border-radius: 10px;
-  margin-top: 20px;
-  max-height: 300px;
-  overflow-y: auto;  
-}
-
-/* breadcrumb */
-.breadcrumbs {
-  margin: 20px auto;
-  color: #000;
-}
-.breadcrumbs > *{
-  display: inline-block;
-  margin-right: 20px;
-}
-.breadcrumbs .crumb::after {
-  content: ">";
-  margin-left: 10px;
-  color: #000;
-}
-.breadcrumbs .crumb:last-child::after {
+dialog.sheet:not([open]) {
   display: none;
 }
-.breadcrumbs .crumb .a {
-  color: #000;
+dialog.sheet::backdrop {
+  background: rgb(27 40 39 / 0.42);
 }
-.card-checkbox {
-  @apply appearance-none h-[90px] w-[210px] rounded-lg bg-white p-3 outline-none transition-colors duration-200;
-  position: relative;
-  cursor: pointer;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  background-color: #f2f2f2;
-  /* padding-left: 10px; */
+@media (min-width: 640px) {
+  dialog.sheet.is-center {
+    @apply inset-0 m-auto h-fit max-h-[86dvh] w-[calc(100%-3rem)] max-w-xl rounded-3xl;
+  }
 }
-.card-checkbox-hp {
-  @apply appearance-none h-[60px] w-[120px] rounded-lg bg-white outline-none transition-colors duration-200;
-  position: relative;
-  cursor: pointer;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  /* justify-content: flex-start; */
-  background-color: #f2f2f2;
-  /* margin-right: 0px; */
-  /* padding-left: 10px; */
-}
-.card-checkbox:before {
-  @apply block;
-  content: attr(data-label);
-  color: black;
-  transition: all 0.3s ease-in-out;
-  font-weight: 600;
-  margin-left: 30%;
-  
-}
-.card-checkbox-hp:before {
-  @apply block;
-  content: attr(data-label);
-  color: black;
-  transition: all 0.3s ease-in-out;
-  font-weight: 600;
-  margin-left: 10%;
-  font-size: small;
-  padding-left: 30%;
-  
-}
-.card-checkbox::after {
-  @apply block;
-  content: url("./assets//icons//mountain\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  margin-left: 5%;
-  width: 10px;
-  height: 10px;
-}
-.card-checkbox-hp::after {
-  @apply block;
-  content: url("./assets//icons//mountain\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 10%;
-  margin-left: 5%;
-}
-.card-checkbox.budaya::after {
-  @apply block;
-  content: url("./assets//icons//masks\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox-hp.budaya::after {
-  @apply block;
-  content: url("./assets//icons//masks\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox.pantai::after {
-  @apply block;
-  content: url("./assets//icons//island-with-palm-trees\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox-hp.pantai::after {
-  @apply block;
-  content: url("./assets//icons//island-with-palm-trees\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox.taman::after {
-  @apply block;
-  content: url("./assets//icons//playground\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox-hp.taman::after {
-  @apply block;
-  content: url("./assets//icons//playground\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-/*  */
-.card-checkbox.toilet::after {
-  @apply block;
-  content: url("./assets//icons//toilet\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox-hp.toilet::after {
-  @apply block;
-  content: url("./assets//icons//toilet\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox.restoran::after {
-  @apply block;
-  content: url("./assets//icons//fork\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox-hp.restoran::after {
-  @apply block;
-  content: url("./assets//icons//fork\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox.wifi::after {
-  @apply block;
-  content: url("./assets//icons//wi-fi\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox-hp.wifi::after {
-  @apply block;
-  content: url("./assets//icons//wi-fi\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox.hotel::after {
-  @apply block;
-  content: url("./assets//icons//hotel\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox-hp.hotel::after {
-  @apply block;
-  content: url("./assets//icons//hotel\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox.masjid::after {
-  @apply block;
-  content: url("./assets//icons//mosque\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbo-hp.masjid::after {
-  @apply block;
-  content: url("./assets//icons//mosque\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox.atm::after {
-  @apply block;
-  content: url("./assets//icons//atm\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox-hp.atm::after {
-  @apply block;
-  content: url("./assets//icons//atm\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox.foto::after {
-  @apply block;
-  content: url("./assets//icons//photographer\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox-hp.foto::after {
-  @apply block;
-  content: url("./assets//icons//photographer\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox.tour::after {
-  @apply block;
-  content: url("./assets//icons//tour-guide\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox-hp.tour::after {
-  @apply block;
-  content: url("./assets//icons//tour-guide\ 1.png"); 
-  /* content: attr(id); */
-  position: absolute;
-  top: 30%;
-  width: 50%;
-  height: auto;
-  margin-left: 5%;
-}
-.card-checkbox:checked:before {
-  color: white; 
-}
-.card-checkbox-hp:checked:before {
-  color: white; 
-}
-.card-checkbox:hover {
-  @apply bg-gray-400;
-  transform: scale(1.02);
-}
-.card-checkbox-hp:hover {
-  @apply bg-gray-400;
-  transform: scale(1.02);
-}
-
-.card-checkbox:focus {
-  outline: none;
-  
-}
-.card-checkbox-hp:focus {
-  outline: none;
-  
-}
-
-.card-checkbox:checked {
-  @apply bg-blue-500;
-}
-.card-checkbox-hp:checked {
-  @apply bg-blue-500;
-}
-
-/* Add this to your CSS file */
-.loader {
-  border: 4px solid rgba(0, 0, 0, 0.1);
-  border-left-color: #4a90e2;
-  border-radius: 50%;
-  width: 40px;
-  height: 40px;
-  animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-  to {
-      transform: rotate(360deg);
+@media (min-width: 1024px) {
+  dialog.sheet.is-side {
+    @apply inset-y-0 left-auto right-0 h-[100dvh] max-h-none w-[min(680px,56vw)] rounded-none rounded-l-3xl;
   }
 }
 
-
-/* #WisataAlam {
-  content: url("./assets//icons//mountain\ 1.png");
-} */
-.text-input {
-  @apply appearance-none h-[80px] rounded-3xl pl-3 pr-3 outline-none transition-colors duration-200;
+/* Pin peta */
+.pin-anchor {
+  background: none;
+  border: 0;
 }
-
-.text-input:hover {
-  @apply bg-gray-400;
+.pin,
+.pin-cluster {
+  @apply absolute left-0 top-0 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center whitespace-nowrap rounded-full border font-sans text-[13px] font-bold tabular-nums shadow-card;
+  transition: background-color 120ms, color 120ms, scale 120ms;
 }
-
-.text-input:focus {
-  @apply bg-gray-10 border-blue-500;
+.pin {
+  @apply h-[30px] border-line-strong bg-paper px-2.5 text-ink;
+}
+.pin-cluster {
+  @apply h-10 w-10 border-2 border-white bg-ocean text-sm text-white;
+}
+.pin-stop {
+  @apply h-8 w-8 border-2 border-white bg-ocean px-0 text-sm text-white;
+}
+.pin-anchor:hover .pin,
+.pin-anchor.is-active .pin,
+.pin-anchor.is-active .pin-cluster {
+  @apply border-terra bg-terra text-white;
+  scale: 1.12;
+}
+.pin-anchor:focus-visible {
   outline: none;
 }
-
-.text-input::placeholder {
-  @apply text-gray-70;
+.pin-anchor:focus-visible > * {
+  @apply outline outline-2 outline-offset-2 outline-ocean;
+}
+.leaflet-container {
+  @apply h-full w-full bg-paper-sunk font-sans;
+}
+/* Peta dasar diredam supaya pin dan rute yang menonjol. */
+.leaflet-tile-pane {
+  filter: saturate(0.45) brightness(1.06) contrast(0.92);
 }
 
-.button {
-    @apply text-white p-3 h-[75px] text-heading-4 font-label font-bold rounded-lg flex justify-center items-center text-2xl ;
-}
-.button:hover {
-  @apply bg-gray-400;
-}
-.width {
-  @apply w-1/2
-}
-.justify-betwen{
-  @apply justify-between
-}
-
-/* .bg-all {
-  @apply bg-blue-90
-} */
-.padding {
-  @apply p-10
-}
-.paddingl {
-  @apply pl-20
-}
-.paddingr {
-  @apply pr-20
-}
-.white-shadow {
-  box-shadow: 0px 0px 10px 5px rgba(255, 255, 255, 0.5);
-}
-.margin {
-  @apply mt-10
-}
-.marginr {
-  @apply mr-20
-}
-.marginl {
-  @apply -mr-10
-}
-.marginn {
-  @apply m-4
-}
-.mt5 {
-  @apply pt-5
-}
-.ml5 {
-  @apply ml-5
-}
-
- @layer components {
-    .bg-gray-400 {
-      background-color: #cbd5e0;
-    }
-    .bg-blue-500 {
-      background-color: #3B82F6
-    }
-    .bg-gray-200 {
-      background-color: #f2f2f2;
-    }
-    .border-blue-500 {
-      border-color: #3B82F6      
-    }
-    .border-gray-300 {
-      border-color: #e2e8f0
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet[open] {
+    animation: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (min-width: 1024px) {
+    dialog.sheet.is-side[open] {
+      animation-name: sheet-side;
     }
   }
-
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
-  
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(32px);
+    opacity: 0;
+  }
+}
+@keyframes sheet-side {
+  from {
+    transform: translateX(48px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
